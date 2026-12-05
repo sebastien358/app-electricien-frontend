@@ -1,0 +1,143 @@
+$yellow: #e6a817;
+$dark: #1a1a1a;
+$ink: #111;
+$muted: #5d6470;
+$cream: #f8f5ef;
+$grey: #eef0f3;
+$content: 1040px;
+
+
+.page {
+  margin: 0 auto;
+  background: #fff;
+  color: $ink;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+// ---------- Logo ----------
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+
+  &__bolt {
+    width: 1em;
+    height: 1em;
+    margin: 0 1px;
+  }
+  &__ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+  &__flash {
+    fill: $yellow;
+  }
+}
+
+
+// ---------- Button ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &--dark {
+    padding: 11px 20px;
+    background: $ink;
+    color: #fff;
+  }
+  &--yellow {
+    padding: 6px 6px 6px 20px;
+    background: $yellow;
+    color: $ink;
+  }
+  &--sm {
+    padding: 5px 5px 5px 16px;
+    font-size: 11px;
+  }
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $ink;
+    color: #fff;
+  }
+}
+
+
+// ---------- Header ----------
+.header {
+  max-width: $content;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  height: 80px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: white;
+
+  box-shadow: rgba(17, 17, 26, 0.1) 0px 1px 0px;
+
+  &__toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  &__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px; // tu rajoutes ça, pour qu'il grandisse pas
+    min-height: 44px; // tu rajoutes ça, pour qu'il grandisse pas
+    flex-shrink: 0; // tu rajoutes ça, pour qu'il rétrécisse pas, qu'il grandisse pas
+    flex-grow: 0; // tu rajoutes ça, pour qu'il prenne pas toute la place
+    padding: 0 11px;
+    border-radius: 50%;
+    background: $ink;
+    cursor: pointer;
+  }
+  &__burger-line {
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  &__toggle:focus-visible + &__burger {
+    outline: 2px solid $yellow;
+    outline-offset: 2px;
+  }
+  &__toggle:checked + &__burger &__burger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  &__toggle:checked + &__burger &__burger-line:nth-child(2) { opacity: 0; }
+  &__toggle:checked + &__burger &__burger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  &__link {
+    font-size: 12px;
+    color: $ink;
+    text-decoration: none;
+  }
+}

@@ -1,9 +1,25 @@
 import "./globals.scss";
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html lang="fr">
-      <body>{children}</body>
-    </html>
-  );
+import styles from './Layout.module.scss';
+import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
+
+export default function RootLayout({ children }: LayoutProps) {
+    return (
+        <html lang="fr">
+            <body className={styles['layout']}>
+                <div className={styles['layout__header']}>
+                    <Header />
+                </div>
+
+                <main className={styles['layout__main']}>
+                    {children}
+                </main>
+
+                <div className={styles['layout__footer']}>
+                    <Footer />
+                </div>
+            </body>
+        </html>
+    );
 }

@@ -9,20 +9,6 @@ export default function Home() {
   return (
       <div className={styles['page']}>
         <section className={styles['hero']}>
-          <header className={styles['header']}>
-            <span className={styles['logo']}>Delcel<svg className={styles['logo__bolt']} viewBox="0 0 24 24"><circle className={styles['logo__ring']} cx="12" cy="12" r="9"/><path className={styles['logo__flash']} d="M13 4L7 13h4l-1 7 7-10h-4z"/></svg>Elec</span>
-            <input className={styles['header__toggle']} type="checkbox" id="menu" />
-            <label className={styles['header__burger']} htmlFor="menu" aria-label="Menu">
-              <span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span>
-            </label>
-            <nav className={styles['header__nav']}>
-              <Link className={styles['header__link']} href="#">Accueil</Link>
-              <Link className={styles['header__link']} href="#">Services</Link>
-              <Link className={styles['header__link']} href="#">Contact</Link>
-              <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="#">Demander un devis</Link>
-            </nav>
-          </header>
-
           <div className={styles['hero__top']}>
             <h1 className={styles['hero__title']}>Une électricité de confiance.<br />Un pro certifié.</h1>
             <div className={styles['hero__side']}>
@@ -58,18 +44,18 @@ export default function Home() {
 
         <section className={styles['about']}>
           <div className={styles['about__top']}>
-            <h2 className={styles['title']}>Electricians first.<br />Salespeople never.</h2>
-            <p className={styles['about__text']}>Voltix started in 2009 with one truck and a simple rule: explain the job in plain language, price it honestly, and leave the panel labeled better than we found it. Sixteen years later that rule still runs the company.</p>
+            <h2 className={styles['title']}>Des électriciens d'abord.<br />Pas des vendeurs.</h2>
+            <p className={styles['about__text']}>DelcelElec a démarré en 2009 avec un seul camion et une règle simple : expliquer le chantier en langage clair, le chiffrer honnêtement, et laisser le tableau mieux étiqueté qu'on l'a trouvé. Seize ans plus tard, cette règle dirige toujours l'entreprise.</p>
           </div>
           <div className={styles['about__grid']}>
             <div className={`${styles['about__image']} ${styles['about__image--left']}`}></div>
             <div className={`${styles['about__stat']} ${styles['about__stat--100']}`}>
               <strong className={styles['about__value']}>100%</strong>
-              <span className={styles['about__label']}>Licensed electricians on every job</span>
+              <span className={styles['about__label']}>Un pro certifié sur chaque chantier</span>
             </div>
             <div className={`${styles['about__stat']} ${styles['about__stat--rating']}`}>
               <strong className={styles['about__value']}>4.9/5</strong>
-              <span className={styles['about__label']}>Average review rating</span>
+              <span className={styles['about__label']}>Note moyenne des avis</span>
             </div>
             <div className={`${styles['about__image']} ${styles['about__image--right']}`}></div>
           </div>
@@ -177,38 +163,6 @@ export default function Home() {
             <span className={styles['cta__watermark']}>Voltix</span>
           </div>
         </section>
-
-        <footer className={styles['footer']}>
-          <div className={styles['footer__top']}>
-            <div className={styles['footer__brand']}>
-              <span className={styles['logo']}>V<svg className={styles['logo__bolt']} viewBox="0 0 24 24"><circle className={styles['logo__ring']} cx="12" cy="12" r="9"/><path className={styles['logo__flash']} d="M13 4L7 13h4l-1 7 7-10h-4z"/></svg>ltix</span>
-              <p className={styles['footer__text']}>Licensed residential and commercial electricians serving the Portland metro since 2009.</p>
-            </div>
-            <div className={styles['footer__links']}>
-              <div className={styles['footer__col']}>
-                <a className={styles['footer__link']} href="#">About</a>
-                <a className={styles['footer__link']} href="#">Services</a>
-                <a className={styles['footer__link']} href="#">Faq's</a>
-                <a className={styles['footer__link']} href="#">Contact</a>
-              </div>
-              <div className={styles['footer__col']}>
-                <a className={styles['footer__link']} href="#">Panel upgrades</a>
-                <a className={styles['footer__link']} href="#">Rewiring</a>
-                <a className={styles['footer__link']} href="#">EV chargers</a>
-                <a className={styles['footer__link']} href="#">Emergency repairs</a>
-              </div>
-            </div>
-          </div>
-          <div className={styles['footer__bottom']}>
-            <div className={styles['footer__socials']}>
-              <a className={styles['footer__social']} href="#">f</a>
-              <a className={styles['footer__social']} href="#">X</a>
-              <a className={styles['footer__social']} href="#">◎</a>
-            </div>
-            <span className={styles['footer__copy']}>Copyright @PenoLab. All rights reserved.</span>
-          </div>
-        </footer>
-
       </div>
   );
 }
