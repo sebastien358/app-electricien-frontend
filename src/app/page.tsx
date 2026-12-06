@@ -2,14 +2,28 @@
 
 import styles from "./page.module.scss";
 
+import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
 import ImgHero  from '@/assets/images/img-hero.jpg'
+import ImgCablesElec from '@/assets/images/img-cables.webp'
+import ImgTableau from '@/assets/images/tableau-elec.jpeg'
+import ImgRecharged from '@/assets/images/recharged-car.jpg'
+import ImgLightFixture from '@/assets/images/light-fixture.jpg'
+import ImgRenovElec from '@/assets/images/renov-elec.jpg'
+import ImgFeature from '@/assets/images/img-feature.jpeg'
 import Image from "next/image";
 import Link from "next/link";
-import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
+import {useState} from "react";
 
 export default function Home() {
+
+  const [open, setOpen] = useState<boolean>(false)
+
+  function onClose() {
+    setOpen(false)
+  }
+
   return (
-      <div className={styles['page']}>
+      <main className={styles['page']}>
         <section className={styles['hero']}>
           <div className={styles['hero__top']}>
             <h1 className={styles['hero__title']}>Une électricité de confiance.<br />Un pro certifié.</h1>
@@ -50,7 +64,9 @@ export default function Home() {
             <p className={styles['about__text']}>DelcelElec a démarré en 2009 avec un seul camion et une règle simple : expliquer le chantier en langage clair, le chiffrer honnêtement, et laisser le tableau mieux étiqueté qu'on l'a trouvé. Seize ans plus tard, cette règle dirige toujours l'entreprise.</p>
           </div>
           <div className={styles['about__grid']}>
-            <div className={`${styles['about__image']} ${styles['about__image--left']}`}></div>
+            <div className={`${styles['about__image']} ${styles['about__image--left']}`}>
+              <Image src={ImgCablesElec} alt={'Image de cables électrique'} width={1200} height={800} priority style={{ objectFit: "cover", width: "100%", height: "100%" }} />
+            </div>
             <div className={`${styles['about__stat']} ${styles['about__stat--100']}`}>
               <strong className={styles['about__value']}>100%</strong>
               <span className={styles['about__label']}>Un pro certifié sur chaque chantier</span>
@@ -59,7 +75,9 @@ export default function Home() {
               <strong className={styles['about__value']}>4.9/5</strong>
               <span className={styles['about__label']}>Note moyenne des avis</span>
             </div>
-            <div className={`${styles['about__image']} ${styles['about__image--right']}`}></div>
+            <div className={`${styles['about__image']} ${styles['about__image--right']}`}>
+              <Image src={ImgTableau} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} priority style={{ objectFit: "cover", width: "100%", height: "100%" }}  />
+            </div>
           </div>
         </section>
 
@@ -70,6 +88,7 @@ export default function Home() {
           </div>
           <div className={styles['services__list']}>
             <article className={`${styles['services__card']} ${styles['services__card--panel']}`}>
+              <Image src={ImgRecharged} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
                 <h3 className={styles['services__title']}>Remplacement de tableau</h3>
@@ -77,6 +96,7 @@ export default function Home() {
               </div>
             </article>
             <article className={`${styles['services__card']} ${styles['services__card--wiring']}`}>
+              <Image src={ImgRenovElec} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
                 <h3 className={styles['services__title']}>Rénovation électrique complète</h3>
@@ -84,6 +104,7 @@ export default function Home() {
               </div>
             </article>
             <article className={`${styles['services__card']} ${styles['services__card--lighting']}`}>
+              <Image src={ImgLightFixture} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
                 <h3 className={styles['services__title']}>Éclairage design &amp; installation</h3>
@@ -99,7 +120,9 @@ export default function Home() {
               <h2 className={styles['title']}>Quatre garanties<br />sans exception.</h2>
               <p className={styles['features__intro']}>Nous ne sommes pas le devis le moins cher que vous aurez - nous sommes celui qui ne vous fera pas rappeler dans six mois.</p>
             </div>
-            <div className={styles['features__image']}></div>
+            <div className={styles['features__image']}>
+              <Image src={ImgFeature} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
+            </div>
             <div className={`${styles['features__item']} ${styles['features__item--1']}`}>
               <span className={styles['features__icon']}><svg className={styles['features__shield']} viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
               <div><h3 className={styles['features__title']}>La sécurité d'abord</h3><p className={styles['features__text']}>Nous suivons des normes de sécurité strictes pour protéger votre propriété et vos proches.</p></div>
@@ -153,7 +176,10 @@ export default function Home() {
               </div>
             </article>
           </div>
-          <TestimonialModal open={null} onClose={null} />
+          <div className={styles['reviews__add']}>
+            <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>Ajout témoignage</button>
+          </div>
+          <TestimonialModal open={open} onClose={onClose} />
         </section>
 
         <section className={styles['cta']}>
@@ -161,11 +187,11 @@ export default function Home() {
             <div className={styles['cta__photo']}></div>
             <div className={styles['cta__content']}>
               <h2 className={styles['cta__title']}>Un chantier qui a besoin<br />d'un électricien certifié ?</h2>
-              <Link className={styles['cta__phone']} href="tel:0142114358">01-421-14358 <span className={styles['cta__phone-icon']}>✆</span></Link>
+              <Link className={styles['cta__phone']} href="tel:0142114358">0780468148 <span className={styles['cta__phone-icon']}>✆</span></Link>
             </div>
-            <span className={styles['cta__watermark']}>Voltix</span>
+            <span className={styles['cta__watermark']}>FabElec</span>
           </div>
         </section>
-      </div>
+      </main>
   );
 }

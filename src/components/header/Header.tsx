@@ -1,8 +1,14 @@
-import styles from "./Header.module.scss";
-import Link from "next/link";
+"use client"
 
+import styles from "./Header.module.scss";
+
+import Link from "next/link";
+import {usePathname} from "next/navigation";
 
 export default function Header() {
+
+    const pathname = usePathname()
+
     return (
         <main className={styles['page']}>
             <header className={styles['header']}>
@@ -12,10 +18,10 @@ export default function Header() {
                     <span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span>
                 </label>
                 <nav className={styles['header__nav']}>
-                    <Link className={styles['header__link']} href="/">Accueil</Link>
-                    <Link className={styles['header__link']} href="/services">Services</Link>
-                    <Link className={styles['header__link']} href="/contact">Contact</Link>
-                    <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="/devis">Demander un devis</Link>
+                    <Link className={`${styles['header__link']} ${pathname === '/' ? styles['header__link--active'] : ''}`} href="/">Accueil</Link>
+                    <Link className={`${styles['header__link']} ${pathname === '/services' ? styles['header__link--active'] : ''}`}  href="/services">Services</Link>
+                    <Link className={`${styles['header__link']} ${pathname === '/contact' ? styles['header__link--active'] : ''}`} href="/contact">Contact</Link>
+                    <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="/contact">Demander un devis</Link>
                 </nav>
             </header>
         </main>

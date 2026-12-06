@@ -1,10 +1,11 @@
 'use client';
+
 import { useState } from 'react';
 import styles from './TestimonialModal.module.scss';
 
-type Props = { open: boolean; onClose: () => void };
+type ModalProps = { open: boolean; onClose: () => void };
 
-export default function TestimonialModal({ open, onClose }: Props) {
+export default function TestimonialModal({ open, onClose }: ModalProps) {
     const [rating, setRating] = useState(5);
 
     if (!open) return null;

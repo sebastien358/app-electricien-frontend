@@ -308,6 +308,7 @@ $content: 1040px;
     gap: 30px;
     margin-top: 60px;
   }
+
   &__card {
     position: relative;
     display: flex;
@@ -321,6 +322,16 @@ $content: 1040px;
     &--wiring { height: 394px; margin-top: -30px; background: linear-gradient(160deg, #8a8f96, #4a4f57 50%, #15181d); }
     &--lighting { margin-top: 20px; background: linear-gradient(180deg, #d9d9d6, #8f8b84 55%, #1a1a1a); }
   }
+
+  &__card img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: all 450ms ease;
+
+    &:hover { transform: scale(1.05); }
+  }
+
   &__arrow {
     position: absolute;
     top: 0;
@@ -333,17 +344,24 @@ $content: 1040px;
     background: $yellow;
     color: $ink;
   }
+
   &__body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
     box-sizing: border-box;
     width: 100%;
     padding: 28px 22px 22px;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
   }
+
   &__title {
     margin: 0 0 6px;
     font-size: 16px;
     font-weight: 500;
   }
+
   &__text {
     max-width: 260px;
     margin: 0;
@@ -383,6 +401,11 @@ $content: 1040px;
     border-radius: 20px;
     background: linear-gradient(135deg, #d8dbe0, #5b6470);
     @include cut(40px);
+  }
+  &__image img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
   }
   &__item {
     position: absolute;
@@ -457,6 +480,28 @@ $content: 1040px;
       color: #fff;
     }
   }
+
+  &__add {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__btn__add {
+    font-size: 0.70rem;
+    border: 1px solid #d5d8de;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0.6rem;
+    color: $muted;
+    cursor: pointer;
+    transition: all 250ms ease;
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
   &__list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -577,68 +622,6 @@ $content: 1040px;
     letter-spacing: -0.05em;
     line-height: 1;
     color: rgba(255, 255, 255, 0.1);
-  }
-}
-
-// ---------- Footer ----------
-.footer {
-  @include wrap;
-  padding-top: 28px;
-  padding-bottom: 28px;
-  background: $dark;
-  color: #fff;
-
-  &__top {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  &__text {
-    max-width: 170px;
-    margin: 10px 0 0;
-    font-size: 9px;
-    line-height: 1.6;
-    opacity: 0.7;
-  }
-  &__links {
-    display: flex;
-    gap: 48px;
-  }
-  &__col {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  &__link {
-    font-size: 10px;
-    color: #fff;
-    opacity: 0.8;
-    text-decoration: none;
-  }
-  &__bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 24px;
-  }
-  &__socials {
-    display: flex;
-    gap: 8px;
-  }
-  &__social {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 50%;
-    font-size: 10px;
-    color: #fff;
-    text-decoration: none;
-  }
-  &__copy {
-    font-size: 9px;
-    opacity: 0.6;
   }
 }
 
