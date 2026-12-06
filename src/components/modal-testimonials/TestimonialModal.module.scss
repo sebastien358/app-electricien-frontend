@@ -1,0 +1,124 @@
+$yellow: #e6a817;
+$dark: #0d1117;
+$electric: #00b4ff;
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin {
+  to { --angle: 360deg; }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.55; }
+}
+
+.modal {
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(5, 8, 15, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+  }
+
+  // Contour animé
+  &__box {
+    position: relative;
+    width: min(92vw, 480px);
+    padding: 2px;
+    border-radius: 20px;
+    background: conic-gradient(
+            from var(--angle),
+            transparent 0deg,
+            $electric 60deg,
+            #fff 90deg,
+            $electric 120deg,
+            transparent 180deg
+    );
+    animation: spin 3s linear infinite;
+
+    // halo lumineux
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 24px;
+      background: inherit;
+      filter: blur(14px);
+      z-index: -1;
+      animation: spin 3s linear infinite, pulse 2s ease-in-out infinite;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    border-radius: 18px;
+    background: $dark;
+    color: #fff;
+  }
+
+  &__title { font-size: 1.3rem; margin: 0; }
+
+  &__stars { display: flex; gap: 4px; }
+
+  &__star,
+  &__star--active {
+    background: none;
+    border: 0;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+    &:hover { transform: scale(1.2); }
+  }
+  &__star { color: #3a4150; }
+  &__star--active { color: $yellow; }
+
+  &__input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #263042;
+    background: #121a28;
+    color: #fff;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: $electric;
+      box-shadow: 0 0 0 3px rgba($electric, 0.25);
+    }
+  }
+
+  &__actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  &__cancel {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid #263042;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  &__submit {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 0;
+    background: $yellow;
+    color: $dark;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    &:hover { box-shadow: 0 0 16px rgba($yellow, 0.6); }
+  }
+}

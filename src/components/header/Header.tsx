@@ -12,10 +12,10 @@ export default function Header() {
                     <span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span>
                 </label>
                 <nav className={styles['header__nav']}>
-                    <Link className={styles['header__link']} href="#">Accueil</Link>
-                    <Link className={styles['header__link']} href="#">Services</Link>
-                    <Link className={styles['header__link']} href="#">Contact</Link>
-                    <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="#">Demander un devis</Link>
+                    <Link className={styles['header__link']} href="/">Accueil</Link>
+                    <Link className={styles['header__link']} href="/services">Services</Link>
+                    <Link className={styles['header__link']} href="/contact">Contact</Link>
+                    <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="/devis">Demander un devis</Link>
                 </nav>
             </header>
         </main>

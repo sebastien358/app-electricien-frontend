@@ -1,9 +1,11 @@
+"use client"
 
 import styles from "./page.module.scss";
-import Image from "next/image";
 
 import ImgHero  from '@/assets/images/img-hero.jpg'
+import Image from "next/image";
 import Link from "next/link";
+import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
 
 export default function Home() {
   return (
@@ -63,29 +65,29 @@ export default function Home() {
 
         <section className={styles['services']}>
           <div className={styles['section-head']}>
-            <h2 className={styles['title']}>Complete electrical<br />solutions</h2>
-            <a className={`${styles['btn']} ${styles['btn--yellow']} ${styles['btn--sm']}`} href="#">View all Service <span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+            <h2 className={styles['title']}>Solutions électriques<br />complètes</h2>
+            <Link className={`${styles['btn']} ${styles['btn--yellow']} ${styles['btn--sm']}`} href="#">Voir nos services<span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></Link>
           </div>
           <div className={styles['services__list']}>
             <article className={`${styles['services__card']} ${styles['services__card--panel']}`}>
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Panel upgrades</h3>
-                <p className={styles['services__text']}>Replace an aging fuse box or undersized panel with capacity for modern loads.</p>
+                <h3 className={styles['services__title']}>Remplacement de tableau</h3>
+                <p className={styles['services__text']}>Remplacez un vieux tableau à fusibles ou un tableau sous-dimensionné par un tableau adapté aux charges modernes.</p>
               </div>
             </article>
             <article className={`${styles['services__card']} ${styles['services__card--wiring']}`}>
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Whole-home rewiring</h3>
-                <p className={styles['services__text']}>Full or partial rewires for older homes still running knob-and-tube or aluminum.</p>
+                <h3 className={styles['services__title']}>Rénovation électrique complète</h3>
+                <p className={styles['services__text']}>Rénovation complète ou partielle pour les maisons anciennes encore en câblage ancien ou en aluminium.</p>
               </div>
             </article>
             <article className={`${styles['services__card']} ${styles['services__card--lighting']}`}>
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Lighting design &amp; install</h3>
-                <p className={styles['services__text']}>Recessed lighting, dimmer circuits, and outdoor lighting, wired and trimmed clean.</p>
+                <h3 className={styles['services__title']}>Éclairage design &amp; installation</h3>
+                <p className={styles['services__text']}>Spots encastrés, circuits avec variateur et éclairage extérieur, câblés et finis proprement.</p>
               </div>
             </article>
           </div>
@@ -94,32 +96,32 @@ export default function Home() {
         <section className={styles['features']}>
           <div className={styles['features__stage']}>
             <div className={styles['features__head']}>
-              <h2 className={styles['title']}>Four things every client<br />gets, no exceptions.</h2>
-              <p className={styles['features__intro']}>We're not the cheapest quote you'll get - we're the one that doesn't call you back in six months.</p>
+              <h2 className={styles['title']}>Quatre garanties<br />sans exception.</h2>
+              <p className={styles['features__intro']}>Nous ne sommes pas le devis le moins cher que vous aurez - nous sommes celui qui ne vous fera pas rappeler dans six mois.</p>
             </div>
             <div className={styles['features__image']}></div>
             <div className={`${styles['features__item']} ${styles['features__item--1']}`}>
               <span className={styles['features__icon']}><svg className={styles['features__shield']} viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
-              <div><h3 className={styles['features__title']}>Safety first</h3><p className={styles['features__text']}>We follow strict safety standards to protect your property and loved ones.</p></div>
+              <div><h3 className={styles['features__title']}>La sécurité d'abord</h3><p className={styles['features__text']}>Nous suivons des normes de sécurité strictes pour protéger votre propriété et vos proches.</p></div>
             </div>
             <div className={`${styles['features__item']} ${styles['features__item--2']}`}>
               <span className={styles['features__icon']}><svg className={styles['features__shield']} viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
-              <div><h3 className={styles['features__title']}>Skilled Experts</h3><p className={styles['features__text']}>Our licensed electricians bring expertise and experience to every project.</p></div>
+              <div><h3 className={styles['features__title']}>Un pro qualifié</h3><p className={styles['features__text']}>Notre pro certifié apporte expertise et expérience à chaque chantier.</p></div>
             </div>
             <div className={`${styles['features__item']} ${styles['features__item--3']}`}>
               <span className={styles['features__icon']}><svg className={styles['features__shield']} viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
-              <div><h3 className={styles['features__title']}>24/7 Support</h3><p className={styles['features__text']}>Electrical emergencies can happen anytime. We're always here to help.</p></div>
+              <div><h3 className={styles['features__title']}>Assistance 24h/24, 7j/7</h3><p className={styles['features__text']}>Les urgences électriques peuvent arriver à tout moment. Nous sommes toujours là pour vous aider.</p></div>
             </div>
             <div className={`${styles['features__item']} ${styles['features__item--4']}`}>
               <span className={styles['features__icon']}><svg className={styles['features__shield']} viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
-              <div><h3 className={styles['features__title']}>Transparent Pricing</h3><p className={styles['features__text']}>No hidden fees. We provide honest estimates and competitive rates.</p></div>
+              <div><h3 className={styles['features__title']}>Tarifs transparents</h3><p className={styles['features__text']}>Pas de frais cachés. Nous fournissons des devis honnêtes et des tarifs compétitifs.</p></div>
             </div>
           </div>
         </section>
 
         <section className={styles['reviews']}>
           <div className={styles['section-head']}>
-            <h2 className={styles['title']}>Trusted by homeowners in<br />their toughest moments.</h2>
+            <h2 className={styles['title']}>La confiance des propriétaires<br />dans leurs moments les plus difficiles.</h2>
             <div className={styles['reviews__nav']}>
               <button className={styles['reviews__btn']} type="button">&larr;</button>
               <button className={`${styles['reviews__btn']} ${styles['reviews__btn--active']}`} type="button">&rarr;</button>
@@ -128,7 +130,7 @@ export default function Home() {
           <div className={styles['reviews__list']}>
             <article className={styles['reviews__card']}>
               <span className={styles['reviews__stars']}>★★★★★</span>
-              <p className={styles['reviews__text']}>Panel was sparking at 11pm and someone was at our door in forty minutes. Fixed it right, didn't upsell us on anything we didn't need.</p>
+              <p className={styles['reviews__text']}>Le tableau disjonctait à 23h et quelqu'un était à notre porte en quarante minutes. Réparé correctement, sans nous vendre quoi que ce soit dont nous n'avions pas besoin.</p>
               <div className={styles['reviews__author']}>
                 <i className={styles['reviews__avatar']}></i>
                 <div><strong className={styles['reviews__name']}>J. Okafor</strong><span className={styles['reviews__role']}>200a panel upgrade</span></div>
@@ -136,7 +138,7 @@ export default function Home() {
             </article>
             <article className={styles['reviews__card']}>
               <span className={styles['reviews__stars']}>★★★★★</span>
-              <p className={styles['reviews__text']}>They rewired our whole first floor after we found aluminum wiring during a sale inspection. Explained every circuit, finished in three days, and the panel is labeled better than any electrician job we've ever had.</p>
+              <p className={styles['reviews__text']}>Il a refait tout le tableau de notre vieille maison, il nous a tout expliqué en langage clair, il a laissé le chantier propre, et le devis n'a pas bougé d'un euro. Un vrai pro, on recommande les yeux fermés.</p>
               <div className={`${styles['reviews__author']} ${styles['reviews__author--yellow']}`}>
                 <i className={styles['reviews__avatar']}></i>
                 <div><strong className={styles['reviews__name']}>Dana Marchetti</strong><span className={styles['reviews__role']}>Homeowner - Sellwood</span></div>
@@ -144,21 +146,22 @@ export default function Home() {
             </article>
             <article className={styles['reviews__card']}>
               <span className={styles['reviews__stars']}>★★★★★</span>
-              <p className={styles['reviews__text']}>Got three quotes for our panel upgrade. Copperline was the only one that put everything in writing before starting.</p>
+              <p className={styles['reviews__text']}>Il nous a posé des spots dans le salon et l'éclairage extérieur, tout est câblé propre, avec variateur, et il nous a tout expliqué avant de commencer. Travail soigné, devis respecté, on est ravis.</p>
               <div className={styles['reviews__author']}>
                 <i className={styles['reviews__avatar']}></i>
                 <div><strong className={styles['reviews__name']}>R. Huang</strong><span className={styles['reviews__role']}>commercial tenant build</span></div>
               </div>
             </article>
           </div>
+          <TestimonialModal open={null} onClose={null} />
         </section>
 
         <section className={styles['cta']}>
           <div className={styles['cta__box']}>
             <div className={styles['cta__photo']}></div>
             <div className={styles['cta__content']}>
-              <h2 className={styles['cta__title']}>Have a job that needs a<br />licensed electrician?</h2>
-              <a className={styles['cta__phone']} href="tel:0142114358">01-421-14358 <span className={styles['cta__phone-icon']}>✆</span></a>
+              <h2 className={styles['cta__title']}>Un chantier qui a besoin<br />d'un électricien certifié ?</h2>
+              <Link className={styles['cta__phone']} href="tel:0142114358">01-421-14358 <span className={styles['cta__phone-icon']}>✆</span></Link>
             </div>
             <span className={styles['cta__watermark']}>Voltix</span>
           </div>

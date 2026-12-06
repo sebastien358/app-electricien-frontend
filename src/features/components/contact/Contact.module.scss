@@ -1,0 +1,326 @@
+$yellow: #e6a817;
+$dark: #1a1a1a;
+$ink: #111;
+$muted: #5d6470;
+$cream: #f8f5ef;
+$grey: #eef0f3;
+$line: #e3e5e9;
+$content: 1040px;
+
+@mixin wrap {
+  padding-inline: max(24px, calc((100% - #{$content}) / 2));
+}
+
+.icon-arrow,
+.icon-check {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-check {
+  width: 22px;
+  height: 22px;
+}
+
+// ---------- Intro ----------
+.intro {
+  @include wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-block: 64px 56px;
+
+  &__title {
+    margin: 0;
+    font-size: clamp(36px, 4.4vw, 56px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  &__text {
+    max-width: 340px;
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: $muted;
+  }
+}
+
+// ---------- Contact ----------
+.contact {
+  @include wrap;
+  padding-bottom: 120px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: start;
+    gap: 30px;
+  }
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+// ---------- Form ----------
+.form {
+  padding: 36px;
+  border-radius: 24px;
+  background: $grey;
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  &__title {
+    margin: 0 0 4px;
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  &__label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  &__input,
+  &__select,
+  &__textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    color: $ink;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &::placeholder {
+      color: #9aa0aa;
+    }
+    &:focus {
+      outline: none;
+      border-color: $yellow;
+      box-shadow: 0 0 0 3px rgba($yellow, 0.25);
+    }
+    &:user-invalid {
+      border-color: #d64545;
+    }
+  }
+  &__select {
+    appearance: none;
+    padding-right: 40px;
+    background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center / 14px no-repeat,
+            #fff;
+  }
+  &__textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  &__consent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  &__check {
+    width: 18px;
+    height: 18px;
+    accent-color: $yellow;
+  }
+  &__consent-text {
+    font-size: 12px;
+    color: $muted;
+  }
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 14px;
+    margin-top: 4px;
+    padding: 6px 6px 6px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: $yellow;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: $ink;
+    cursor: pointer;
+  }
+  &__submit-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $ink;
+    color: #fff;
+  }
+  &__reset {
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: $ink;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  &__success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 40px 0;
+  }
+  &__success-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: $yellow;
+    color: $ink;
+  }
+  &__success-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  &__success-text {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: $muted;
+  }
+}
+
+// ---------- Info ----------
+.info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background: $cream;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: $yellow;
+  }
+  &__svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: $ink;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &__title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  &__text {
+    margin: 0;
+    font-size: 12px;
+    color: $muted;
+    text-decoration: none;
+  }
+}
+
+// ---------- Urgent ----------
+.urgent {
+  position: relative;
+  padding: 28px 24px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(100deg, #0a1730, #0b3b8f 55%, #0a2a66);
+  color: #fff;
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  &__text {
+    max-width: 240px;
+    margin: 0 0 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 6px 6px 20px;
+    border-radius: 999px;
+    background: $dark;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+  }
+  &__phone-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $yellow;
+    color: $ink;
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 900px) {
+  .intro { flex-direction: column; gap: 20px; padding-block: 40px 36px; }
+  .intro__text { max-width: none; margin: 0; font-size: 14px; }
+  .contact { padding-bottom: 80px; }
+  .contact__grid { grid-template-columns: 1fr; }
+  .info__text { font-size: 14px; }
+  .urgent__text { max-width: none; font-size: 14px; }
+}
+
+@media (max-width: 600px) {
+  .form { padding: 24px 20px; }
+  .form__row { grid-template-columns: 1fr; }
+  .form__label { font-size: 13px; }
+  .form__input,
+  .form__select,
+  .form__textarea { font-size: 16px; }
+  .form__consent-text { font-size: 13px; }
+  .form__submit { align-self: stretch; justify-content: space-between; }
+}
