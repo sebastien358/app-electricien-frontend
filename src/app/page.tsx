@@ -10,9 +10,10 @@ import ImgRecharged from '@/assets/images/recharged-car.jpg'
 import ImgLightFixture from '@/assets/images/light-fixture.jpg'
 import ImgRenovElec from '@/assets/images/renov-elec.jpg'
 import ImgFeature from '@/assets/images/img-feature.jpeg'
+
+import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {useState} from "react";
 
 export default function Home() {
 
@@ -24,6 +25,7 @@ export default function Home() {
 
   return (
       <main className={styles['page']}>
+        {/* HERO */}
         <section className={styles['hero']}>
           <div className={styles['hero__top']}>
             <h1 className={styles['hero__title']}>Une électricité de confiance.<br />Un pro certifié.</h1>
@@ -34,7 +36,6 @@ export default function Home() {
               <Link className={`${styles['btn']} ${styles['btn--yellow']}`} href="#">Découvrir nos services<span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></Link>
             </div>
           </div>
-
           <div className={styles['hero__image']}>
             <Image
                 src={ImgHero}
@@ -57,7 +58,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-
+        {/* ABOUT */}
         <section className={styles['about']}>
           <div className={styles['about__top']}>
             <h2 className={styles['title']}>Des électriciens d'abord.<br />Pas des vendeurs.</h2>
@@ -65,7 +66,7 @@ export default function Home() {
           </div>
           <div className={styles['about__grid']}>
             <div className={`${styles['about__image']} ${styles['about__image--left']}`}>
-              <Image src={ImgCablesElec} alt={'Image de cables électrique'} width={1200} height={800} priority style={{ objectFit: "cover", width: "100%", height: "100%" }} />
+              <Image src={ImgCablesElec} alt={'Image de cables électrique'} width={1200} height={800} />
             </div>
             <div className={`${styles['about__stat']} ${styles['about__stat--100']}`}>
               <strong className={styles['about__value']}>100%</strong>
@@ -76,11 +77,11 @@ export default function Home() {
               <span className={styles['about__label']}>Note moyenne des avis</span>
             </div>
             <div className={`${styles['about__image']} ${styles['about__image--right']}`}>
-              <Image src={ImgTableau} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} priority style={{ objectFit: "cover", width: "100%", height: "100%" }}  />
+              <Image src={ImgTableau} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
             </div>
           </div>
         </section>
-
+        {/* SERVICES */}
         <section className={styles['services']}>
           <div className={styles['section-head']}>
             <h2 className={styles['title']}>Solutions électriques<br />complètes</h2>
@@ -113,7 +114,7 @@ export default function Home() {
             </article>
           </div>
         </section>
-
+        {/* FEATURES */}
         <section className={styles['features']}>
           <div className={styles['features__stage']}>
             <div className={styles['features__head']}>
@@ -141,7 +142,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-
+        {/* REVIEWS */}
         <section className={styles['reviews']}>
           <div className={styles['section-head']}>
             <h2 className={styles['title']}>La confiance des propriétaires<br />dans leurs moments les plus difficiles.</h2>
@@ -180,17 +181,6 @@ export default function Home() {
             <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>Ajout témoignage</button>
           </div>
           <TestimonialModal open={open} onClose={onClose} />
-        </section>
-
-        <section className={styles['cta']}>
-          <div className={styles['cta__box']}>
-            <div className={styles['cta__photo']}></div>
-            <div className={styles['cta__content']}>
-              <h2 className={styles['cta__title']}>Un chantier qui a besoin<br />d'un électricien certifié ?</h2>
-              <Link className={styles['cta__phone']} href="tel:0142114358">0780468148 <span className={styles['cta__phone-icon']}>✆</span></Link>
-            </div>
-            <span className={styles['cta__watermark']}>FabElec</span>
-          </div>
         </section>
       </main>
   );
