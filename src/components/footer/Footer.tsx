@@ -17,7 +17,7 @@ export default function Footer() {
                     </div>
                     <div className={styles['cta__content']}>
                         <h2 className={styles['cta__title']}>Un chantier qui a besoin<br />d'un électricien certifié ?</h2>
-                        <Link className={styles['cta__phone']} href="tel:0142114358">0780468148 <span className={styles['cta__phone-icon']}>✆</span></Link>
+                        <Link className={styles['cta__phone']} href="tel:0780468148">07 80 46 81 48 <span className={styles['cta__phone-icon']}>✆</span></Link>
                     </div>
                     <span className={styles['cta__watermark']}>FabElec</span>
                 </div>

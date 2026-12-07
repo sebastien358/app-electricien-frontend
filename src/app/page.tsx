@@ -33,7 +33,7 @@ export default function Home() {
               <p className={styles['hero__text']}>
                 Services électriques résidentiels et commerciaux - tableau, rénovation et dépannage d'urgence, dans les normes, par un pro certifié.
               </p>
-              <Link className={`${styles['btn']} ${styles['btn--yellow']}`} href="#">Découvrir nos services<span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></Link>
+              <Link className={`${styles['btn']} ${styles['btn--yellow']}`} href="/services">Découvrir nos services<span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></Link>
             </div>
           </div>
           <div className={styles['hero__image']}>
@@ -51,6 +51,13 @@ export default function Home() {
               </div>
               <span className={styles['hero__badge-label']}>Professionel certifié</span>
             </div>
+
+            <div className={styles['hero__content']}>
+              <h1>Électricien à Bernay.</h1>
+              <p className={styles.hero__sub}>Depuis 2009 • Bernay & alentours</p>
+              <Link className={styles['hero__content__btn']} href={"/contact"}> Devis gratuit →</Link>
+            </div>
+
             <div className={styles['hero__tags']}>
               <span className={`${styles['hero__tag']} ${styles['hero__tag--blue']}`}>Travail professionnel</span>
               <span className={`${styles['hero__tag']} ${styles['hero__tag--green']}`}>Travail soigné</span>
@@ -85,15 +92,15 @@ export default function Home() {
         <section className={styles['services']}>
           <div className={styles['section-head']}>
             <h2 className={styles['title']}>Solutions électriques<br />complètes</h2>
-            <Link className={`${styles['btn']} ${styles['btn--yellow']} ${styles['btn--sm']}`} href="#">Voir nos services<span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></Link>
+            <Link className={`${styles['btn']} ${styles['btn--yellow']} ${styles['btn--sm']}`} href="/services">Voir nos services<span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></Link>
           </div>
           <div className={styles['services__list']}>
             <article className={`${styles['services__card']} ${styles['services__card--panel']}`}>
-              <Image src={ImgRecharged} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
+              <Image src={ImgRecharged} alt={'Borne de recharge pour voiture électrique'} width={1200} height={800} />
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Remplacement de tableau</h3>
-                <p className={styles['services__text']}>Remplacez un vieux tableau à fusibles ou un tableau sous-dimensionné par un tableau adapté aux charges modernes.</p>
+                <h3 className={styles['services__title']}>Installation borne de recharge</h3>
+                <p className={styles['services__text']}>Rechargez votre voiture électrique à la maison, en toute sécurité, avec une borne adaptée à votre installation et à votre véhicule.</p>
               </div>
             </article>
             <article className={`${styles['services__card']} ${styles['services__card--wiring']}`}>

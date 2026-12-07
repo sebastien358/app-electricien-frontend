@@ -13,7 +13,7 @@ export default function Contact() {
     };
 
     return (
-        <>
+        <main className={styles['page']}>
             <section className={styles['intro']}>
                 <h1 className={styles['intro__title']}>Parlons de votre projet.<br />Réponse sous 24 h.</h1>
                 <p className={styles['intro__text']}>Tableau, rénovation, éclairage ou dépannage : décrivez votre besoin et recevez un devis gratuit, par écrit, sans engagement.</p>
@@ -135,6 +135,6 @@ export default function Contact() {
                     </aside>
                 </div>
             </section>
-        </>
+        </main>
     );
 }

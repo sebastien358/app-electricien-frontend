@@ -7,11 +7,40 @@ $grey: #eef0f3;
 $line: #e3e5e9;
 $content: 1040px;
 
+$breakpoint-macbook: 1600px;
+$breakpoint-lg: 1200px;
+$breakpoint-md: 900px;
+$breakpoint-sm: 600px;
+$breakpoint-xs: 400px;
+
+@mixin respond($bp) {
+  @if $bp == macbook {
+    @media (max-width: $breakpoint-macbook) { @content; }
+  }
+  @if $bp == lg {
+    @media (max-width: $breakpoint-lg) { @content; }
+  }
+  @if $bp == md {
+    @media (max-width: $breakpoint-md) { @content; }
+  }
+  @if $bp == sm {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+  @if $bp == xs {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+}
+
 @mixin wrap {
   padding-inline: max(24px, calc((100% - #{$content}) / 2));
 }
 @mixin cut($r: 40px) {
   clip-path: polygon(0 0, calc(100% - #{$r}) 0, 100% $r, 100% 100%, 0 100%);
+}
+
+.page {
+  @include wrap;
+  padding-bottom: 290px;
 }
 
 .icon-arrow {
@@ -34,7 +63,6 @@ $content: 1040px;
 
 // ---------- Intro ----------
 .intro {
-  @include wrap;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -59,7 +87,6 @@ $content: 1040px;
 
 // ---------- Services ----------
 .services {
-  @include wrap;
   display: flex;
   flex-direction: column;
   gap: 110px;
@@ -84,6 +111,13 @@ $content: 1040px;
     &--lighting { background: url('/images/lighting.jpg') center / cover, linear-gradient(180deg, #d9d9d6, #8f8b84 55%, #1a1a1a); }
     &--emergency { background: url('/images/emergency.jpg') center / cover, linear-gradient(160deg, #0a1730, #0b3b8f 55%, #c8651a); }
   }
+
+  &__image img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
   &__number {
     display: inline-block;
     margin-bottom: 14px;
@@ -302,7 +336,7 @@ $content: 1040px;
 }
 
 // ---------- Responsive ----------
-@media (max-width: 900px) {
+@include respond(md){
   .intro { flex-direction: column; gap: 20px; padding-block: 40px 56px; }
   .intro__text { max-width: none; margin: 0; font-size: 14px; }
 
@@ -325,11 +359,13 @@ $content: 1040px;
   .faq__answer { font-size: 14px; }
 }
 
-@media (max-width: 600px) {
-  .intro { padding-block: 24px 40px; }
+@include respond(sm) {
+  .page { margin-bottom: 0; }
+  .intro { padding-block: 50px 40px; }
   .services { gap: 56px; }
   .services__image { height: 240px; }
   .process__list { grid-template-columns: 1fr; }
   .urgent__title { font-size: 24px; }
+  .faq { grid-template-columns: 1fr; padding: 80px 0 0 0; }
   .faq__question { font-size: 15px; }
 }

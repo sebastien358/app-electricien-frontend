@@ -11,6 +11,12 @@ $content: 1040px;
   padding-inline: max(24px, calc((100% - #{$content}) / 2));
 }
 
+.page {
+  @include wrap;
+  padding-bottom: 300px;
+}
+
+
 .icon-arrow,
 .icon-check {
   width: 12px;
@@ -28,7 +34,6 @@ $content: 1040px;
 
 // ---------- Intro ----------
 .intro {
-  @include wrap;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;

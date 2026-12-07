@@ -1,27 +1,39 @@
-import Link from 'next/link';
+"use client"
+
 import styles from './Services.module.scss';
+
+import tableau from '@/assets/images/tableau-service.jpg'
+import RenovElec from '@/assets/images/renov-elec-service.jpg'
+import Eclairage from '@/assets/images/eclairage-service.jpg'
+import Depanage from '@/assets/images/depanage-service.jpg'
+import Link from 'next/link';
+import Image from "next/image";
 
 const services = [
     {
         id: 'panel',
+        img: tableau,
         title: 'Remplacement de tableau',
         text: 'Remplacez un vieux tableau à fusibles ou sous-dimensionné par un tableau adapté aux charges modernes.',
         points: ['Tableau neuf aux normes en vigueur', 'Chaque circuit étiqueté', 'Essais et contrôle avant remise', 'Devis écrit avant les travaux'],
     },
     {
         id: 'renovation',
+        img: RenovElec,
         title: 'Rénovation électrique complète',
         text: 'Rénovation complète ou partielle pour les maisons anciennes encore en câblage ancien ou en aluminium.',
         points: ['Diagnostic de l’installation existante', 'Câblage et prises mis à neuf', 'Travaux propres, par pièce', 'Planning respecté'],
     },
     {
         id: 'lighting',
+        img: Eclairage,
         title: 'Éclairage design & installation',
         text: 'Spots encastrés, circuits avec variateur et éclairage extérieur, câblés et finis proprement.',
         points: ['Spots encastrés et variateurs', 'Éclairage extérieur et terrasse', 'Conseils d’implantation', 'Finitions soignées'],
     },
     {
         id: 'emergency',
+        img: Depanage,
         title: 'Dépannage d’urgence',
         text: 'Disjoncteur qui saute, panne de courant, odeur de brûlé : un électricien certifié intervient rapidement.',
         points: ['Disponible 24h/24, 7j/7', 'Mise en sécurité immédiate', 'Diagnostic de la panne', 'Réparation durable'],
@@ -44,7 +56,7 @@ const faq = [
 
 export default function Services() {
     return (
-        <>
+        <div className={styles['page']}>
             <section className={styles['intro']}>
                 <h1 className={styles['intro__title']}>Nos services.</h1>
                 <p className={styles['intro__text']}>Du tableau électrique au dépannage d’urgence, chaque chantier est réalisé par un électricien certifié, avec un devis écrit et un prix honnête.</p>
@@ -56,7 +68,9 @@ export default function Services() {
                         key={s.id}
                         className={i % 2 ? `${styles['services__item']} ${styles['services__item--reverse']}` : styles['services__item']}
                     >
-                        <div className={`${styles['services__image']} ${styles[`services__image--${s.id}`]}`}></div>
+                        <div className={`${styles['services__image']} ${styles[`services__image--${s.id}`]}`}>
+                            <Image src={s.img ?? ""} alt={'Image tableau éléctrique'} height={700} width={485} />
+                        </div>
                         <div className={styles['services__content']}>
                             <span className={styles['services__number']}>{String(i + 1).padStart(2, '0')}</span>
                             <h2 className={styles['services__title']}>{s.title}</h2>
@@ -96,8 +110,8 @@ export default function Services() {
                         <h2 className={styles['urgent__title']}>Urgence électrique ?</h2>
                         <p className={styles['urgent__text']}>Un électricien certifié intervient 24h/24, 7j/7.</p>
                     </div>
-                    <a className={styles['urgent__phone']} href="tel:0142114358">
-                        01-421-14358
+                    <a className={styles['urgent__phone']} href="tel:0780468148">
+                        07 80 46 81 48
                         <span className={styles['urgent__phone-icon']}>✆</span>
                     </a>
                 </div>
@@ -114,6 +128,6 @@ export default function Services() {
                     ))}
                 </div>
             </section>
-        </>
+        </div>
     );
 }
