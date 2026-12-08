@@ -24,9 +24,9 @@ export default function Contact() {
                     <div className={styles['form']}>
                         {sent ? (
                             <div className={styles['form__success']}>
-                <span className={styles['form__success-icon']}>
-                  <svg className={styles['icon-check']} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                </span>
+                                <span className={styles['form__success-icon']}>
+                                  <svg className={styles['icon-check']} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                                </span>
                                 <h2 className={styles['form__success-title']}>Merci, votre demande est bien envoyée.</h2>
                                 <p className={styles['form__success-text']}>Un électricien certifié vous recontacte sous 24 h.</p>
                                 <button className={styles['form__reset']} type="button" onClick={() => setSent(false)}>
@@ -79,8 +79,8 @@ export default function Contact() {
                                 <button className={styles['form__submit']} type="submit">
                                     Envoyer ma demande
                                     <span className={styles['form__submit-icon']}>
-                    <svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></svg>
-                  </span>
+                                        <svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                                    </span>
                                 </button>
                             </form>
                         )}
@@ -88,36 +88,36 @@ export default function Contact() {
 
                     <aside className={styles['contact__aside']}>
                         <div className={styles['info']}>
-              <span className={styles['info__icon']}>
-                <svg className={styles['info__svg']} viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
-              </span>
+                          <span className={styles['info__icon']}>
+                            <svg className={styles['info__svg']} viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+                          </span>
                             <div>
                                 <h3 className={styles['info__title']}>Téléphone</h3>
                                 <a className={styles['info__text']} href="tel:0142114358">01-421-14358</a>
                             </div>
                         </div>
                         <div className={styles['info']}>
-              <span className={styles['info__icon']}>
-                <svg className={styles['info__svg']} viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-              </span>
+                          <span className={styles['info__icon']}>
+                            <svg className={styles['info__svg']} viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                          </span>
                             <div>
                                 <h3 className={styles['info__title']}>E-mail</h3>
                                 <a className={styles['info__text']} href="mailto:contact@fabelec.fr">contact@fabelec.fr</a>
                             </div>
                         </div>
                         <div className={styles['info']}>
-              <span className={styles['info__icon']}>
-                <svg className={styles['info__svg']} viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-              </span>
+                          <span className={styles['info__icon']}>
+                            <svg className={styles['info__svg']} viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                          </span>
                             <div>
                                 <h3 className={styles['info__title']}>Zone d'intervention</h3>
                                 <p className={styles['info__text']}>Normandie et Île-de-France</p>
                             </div>
                         </div>
                         <div className={styles['info']}>
-              <span className={styles['info__icon']}>
-                <svg className={styles['info__svg']} viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-              </span>
+                          <span className={styles['info__icon']}>
+                            <svg className={styles['info__svg']} viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                          </span>
                             <div>
                                 <h3 className={styles['info__title']}>Horaires</h3>
                                 <p className={styles['info__text']}>Lun - Ven : 8h - 18h</p>
@@ -127,8 +127,8 @@ export default function Contact() {
                         <div className={styles['urgent']}>
                             <h3 className={styles['urgent__title']}>Urgence électrique ?</h3>
                             <p className={styles['urgent__text']}>Appelez-nous, un électricien intervient 24h/24, 7j/7.</p>
-                            <a className={styles['urgent__phone']} href="tel:0142114358">
-                                01-421-14358
+                            <a className={styles['urgent__phone']} href="tel:0780468148">
+                                07 80 46 81 48
                                 <span className={styles['urgent__phone-icon']}>✆</span>
                             </a>
                         </div>

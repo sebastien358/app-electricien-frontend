@@ -7,15 +7,40 @@ $grey: #eef0f3;
 $line: #e3e5e9;
 $content: 1040px;
 
+$breakpoint-macbook: 1600px;
+$breakpoint-lg: 1200px;
+$breakpoint-md: 900px;
+$breakpoint-sm: 600px;
+$breakpoint-xs: 400px;
+
+@mixin respond($bp) {
+  @if $bp == macbook {
+    @media (max-width: $breakpoint-macbook) { @content; }
+  }
+  @if $bp == lg {
+    @media (max-width: $breakpoint-lg) { @content; }
+  }
+  @if $bp == md {
+    @media (max-width: $breakpoint-md) { @content; }
+  }
+  @if $bp == sm {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+  @if $bp == xs {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+}
+
 @mixin wrap {
-  padding-inline: max(24px, calc((100% - #{$content}) / 2));
+  width: 100%;
+  max-width: $content;
+  margin: 0 auto;
 }
 
 .page {
   @include wrap;
   padding-bottom: 300px;
 }
-
 
 .icon-arrow,
 .icon-check {
@@ -310,7 +335,12 @@ $content: 1040px;
 }
 
 // ---------- Responsive ----------
-@media (max-width: 900px) {
+
+@include respond(lg) {
+  .page { padding: 0 30px 300px 30px; }
+}
+
+@include respond(md) {
   .intro { flex-direction: column; gap: 20px; padding-block: 40px 36px; }
   .intro__text { max-width: none; margin: 0; font-size: 14px; }
   .contact { padding-bottom: 80px; }
@@ -319,7 +349,10 @@ $content: 1040px;
   .urgent__text { max-width: none; font-size: 14px; }
 }
 
-@media (max-width: 600px) {
+@include respond(sm) {
+  .page { padding: 0 20px 180px 20px; }
+  .intro__title { text-align: center; margin: 0 auto; font-size: 2rem; }
+  .intro__text { text-align: center; }
   .form { padding: 24px 20px; }
   .form__row { grid-template-columns: 1fr; }
   .form__label { font-size: 13px; }

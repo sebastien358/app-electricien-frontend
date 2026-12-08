@@ -27,13 +27,16 @@ $breakpoint-xs: 400px;
     @media (max-width: $breakpoint-sm) { @content; }
   }
   @if $bp == xs {
-    @media (max-width: $breakpoint-sm) { @content; }
+    @media (max-width: $breakpoint-xs) { @content; }
   }
 }
 
 @mixin wrap {
-  padding-inline: max(24px, calc((100% - #{$content}) / 2));
+  width: 100%;
+  max-width: $content;
+  margin: 0 auto;
 }
+
 @mixin cut($r: 40px) {
   clip-path: polygon(0 0, calc(100% - #{$r}) 0, 100% $r, 100% 100%, 0 100%);
 }
@@ -116,6 +119,8 @@ $breakpoint-xs: 400px;
     object-fit: cover;
     width: 100%;
     height: 100%;
+    transition: all 450ms ease;
+    &:hover { transform: scale(1.05); }
   }
 
   &__number {
@@ -176,6 +181,10 @@ $breakpoint-xs: 400px;
     font-weight: 600;
     color: $ink;
     text-decoration: none;
+    transition: all 250ms ease;
+  }
+  &__btn:hover {
+    transform: translateX(2px);
   }
   &__btn-icon {
     display: grid;
@@ -336,6 +345,11 @@ $breakpoint-xs: 400px;
 }
 
 // ---------- Responsive ----------
+@include respond(lg) {
+  .page { padding: 0 30px 290px 30px; }
+}
+
+
 @include respond(md){
   .intro { flex-direction: column; gap: 20px; padding-block: 40px 56px; }
   .intro__text { max-width: none; margin: 0; font-size: 14px; }
@@ -360,12 +374,21 @@ $breakpoint-xs: 400px;
 }
 
 @include respond(sm) {
-  .page { margin-bottom: 0; }
+  .page { padding: 0 20px 280px 20px; }
   .intro { padding-block: 50px 40px; }
   .services { gap: 56px; }
   .services__image { height: 240px; }
+  .process .title { margin: 0 auto; text-align: center }
   .process__list { grid-template-columns: 1fr; }
   .urgent__title { font-size: 24px; }
   .faq { grid-template-columns: 1fr; padding: 80px 0 0 0; }
-  .faq__question { font-size: 15px; }
+  .faq .title { text-align: center; }
+  .faq__question { font-size: 14px; }
+  .faq__answer { font-size: 14px;  }
+}
+
+@include respond(xs) {
+  .page { padding: 0 20px 430px 20px; }
+  .faq__question { font-size: 0.85rem; }
+  .faq__answer { font-size: 0.85rem;  }
 }

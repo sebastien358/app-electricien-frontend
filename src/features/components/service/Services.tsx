@@ -83,8 +83,8 @@ export default function Services() {
                             <Link className={styles['services__btn']} href="/contact">
                                 Demander un devis
                                 <span className={styles['services__btn-icon']}>
-                  <svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></svg>
-                </span>
+                                    <svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                                </span>
                             </Link>
                         </div>
                     </article>

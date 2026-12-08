@@ -39,20 +39,21 @@ $breakpoint-xs: 400px;
 }
 
 @mixin wrap {
-  padding-inline: max(24px, calc((100% - #{$content}) / 2));
+  width: 100%;
+  max-width: $content;
+  margin: 0 auto;
 }
+
 @mixin cut($r: 32px) {
   clip-path: polygon(0 0, calc(100% - #{$r}) 0, 100% $r, 100% 100%, 0 100%);
 }
 
 .page {
-  max-width: 1280px;
-  margin: 0 auto;
+  @include wrap;
   background: #fff;
   color: $ink;
   font-family: 'Inter', system-ui, sans-serif;
   overflow: hidden;
-
   padding-bottom: 360px;
 }
 
@@ -141,7 +142,7 @@ $breakpoint-xs: 400px;
 
 // ---------- Hero ----------
 .hero {
-  @include wrap;
+  //@include wrap;
   padding-top: 36px;
 
   &__top {
@@ -316,7 +317,6 @@ $breakpoint-xs: 400px;
 
 // ---------- About ----------
 .about {
-  @include wrap;
   padding-top: 110px;
 
   &__top {
@@ -397,7 +397,6 @@ $breakpoint-xs: 400px;
 
 // ---------- Services ----------
 .services {
-  @include wrap;
   padding-top: 120px;
 
   &__list {
@@ -472,7 +471,6 @@ $breakpoint-xs: 400px;
 
 // ---------- Features ----------
 .features {
-  @include wrap;
   padding-top: 110px;
 
   &__stage {
@@ -563,7 +561,6 @@ $breakpoint-xs: 400px;
 
 // ---------- Reviews ----------
 .reviews {
-  @include wrap;
   padding-top: 80px;
 
   &__nav {
@@ -663,9 +660,10 @@ $breakpoint-xs: 400px;
 }
 
 // ---------- Responsive ----------
+@include respond(lg) { .page { padding: 0 20px 360px 20px; } }
+
 @include respond(md) {
   .btn--dark { font-size: 14px; }
-
   .hero__top,
   .about__top,
   .section-head,
@@ -707,7 +705,7 @@ $breakpoint-xs: 400px;
 }
 
 @include respond(sm) {
-  .page { padding-bottom: 240px; }
+  .page { padding: 0 16px 240px 16px; }
   .hero { padding-top: 24px; }
   .hero__top { margin: 28px 0 24px; }
   .hero__text,

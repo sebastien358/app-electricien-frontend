@@ -26,12 +26,8 @@ $breakpoint-xs: 400px;
     @media (max-width: $breakpoint-sm) { @content; }
   }
   @if $bp == xs {
-    @media (max-width: $breakpoint-sm) { @content; }
+    @media (max-width: $breakpoint-xs) { @content; }
   }
-}
-
-@mixin wrap {
-  padding-inline: max(24px, calc((100% - #{$content}) / 2));
 }
 
 .page {
@@ -66,7 +62,6 @@ $breakpoint-xs: 400px;
     fill: $yellow;
   }
 }
-
 
 // ---------- Button ----------
 .btn {
@@ -192,12 +187,10 @@ $breakpoint-xs: 400px;
 
 // ---------- Footer ----------
 .footer {
-  @include wrap;
   background: $dark;
   color: #fff;
-  padding-top: 190px; // 100px normal + 80px pour ton -80px
   background: $dark;
-  padding-bottom: 28px;
+  padding: 190px 28px 24px 24px;
 
   &__top {
     display: flex;
@@ -255,7 +248,7 @@ $breakpoint-xs: 400px;
 
 // ---------- Responsive ----------
 @include respond(md) {
-  .cta { bottom: 230px; }
+  .cta { bottom: 220px; }
   .cta__photo { width: 30%; }
   .cta__watermark { font-size: 120px; }
   .footer__text, .footer__copy { font-size: 12px; }
@@ -263,13 +256,22 @@ $breakpoint-xs: 400px;
 }
 
 @include respond(sm) {
-  .cta { bottom: 260px; border-radius: 24px 24px 0 0; }
+  .cta { bottom: 240px; border-radius: 24px 24px 0 0; }
   .cta__box { height: auto; min-height: 340px; border-radius: 24px 24px 0 0; }
   .cta__photo { display: none; }
   .cta__content { padding: 40px 24px; }
   .cta__title { font-size: 24px; }
   .cta__watermark { right: -4px; bottom: -16px; font-size: 84px; }
 
+  .footer__text, .footer__copy { font-size: 0.64rem; }
   .footer__links { gap: 32px; }
+  .footer__link { font-size: 0.63rem; }
   .footer__bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .footer__copy { margin-top: 15px; }
+}
+
+@include respond(xs) {
+  .cta { bottom: 258px; border-radius: 24px 24px 0 0; }
+  .footer { padding: 24px 16px; }
+  .footer__links { gap: 25px; }
 }
