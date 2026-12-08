@@ -54,7 +54,7 @@ export default function Page() {
 
             <div className={styles['hero__content']}>
               <h1>Électricien à Bernay.</h1>
-              <p className={styles.hero__sub}>Depuis 2009 • Bernay & alentours</p>
+              <p className={styles['hero__sub']}>Depuis 2009 • Bernay & alentours</p>
               <Link className={styles['hero__content__btn']} href={"/contact"}> Devis gratuit →</Link>
             </div>
 
@@ -164,7 +164,10 @@ export default function Page() {
               <p className={styles['reviews__text']}>Le tableau disjonctait à 23h et quelqu'un était à notre porte en quarante minutes. Réparé correctement, sans nous vendre quoi que ce soit dont nous n'avions pas besoin.</p>
               <div className={styles['reviews__author']}>
                 <i className={styles['reviews__avatar']}></i>
-                <div><strong className={styles['reviews__name']}>J. Okafor</strong><span className={styles['reviews__role']}>200a panel upgrade</span></div>
+                <div>
+                  <strong className={styles['reviews__name']}>R. Leroy</strong>
+                  <span className={styles['reviews__role']}>Locataire commercial</span>
+                </div>
               </div>
             </article>
             <article className={styles['reviews__card']}>
@@ -172,7 +175,10 @@ export default function Page() {
               <p className={styles['reviews__text']}>Il a refait tout le tableau de notre vieille maison, il nous a tout expliqué en langage clair, il a laissé le chantier propre, et le devis n'a pas bougé d'un euro. Un vrai pro, on recommande les yeux fermés.</p>
               <div className={`${styles['reviews__author']} ${styles['reviews__author--yellow']}`}>
                 <i className={styles['reviews__avatar']}></i>
-                <div><strong className={styles['reviews__name']}>Dana Marchetti</strong><span className={styles['reviews__role']}>Homeowner - Sellwood</span></div>
+                <div>
+                  <strong className={styles['reviews__name']}>D. Martin</strong>
+                  <span className={styles['reviews__role']}>Propriétaire - Bernay</span>
+                </div>
               </div>
             </article>
             <article className={styles['reviews__card']}>
@@ -180,7 +186,10 @@ export default function Page() {
               <p className={styles['reviews__text']}>Il nous a posé des spots dans le salon et l'éclairage extérieur, tout est câblé propre, avec variateur, et il nous a tout expliqué avant de commencer. Travail soigné, devis respecté, on est ravis.</p>
               <div className={styles['reviews__author']}>
                 <i className={styles['reviews__avatar']}></i>
-                <div><strong className={styles['reviews__name']}>R. Huang</strong><span className={styles['reviews__role']}>commercial tenant build</span></div>
+                <div>
+                  <strong className={styles['reviews__name']}>J. Dubois</strong>
+                  <span className={styles['reviews__role']}>Mise aux normes tableau 200A</span>
+                </div>
               </div>
             </article>
           </div>

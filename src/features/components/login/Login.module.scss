@@ -25,12 +25,19 @@ $breakpoint-xs: 400px;
     @media (max-width: $breakpoint-sm) { @content; }
   }
   @if $bp == xs {
-    @media (max-width: $breakpoint-sm) { @content; }
+    @media (max-width: $breakpoint-xs) { @content; }
   }
 }
 
 @mixin wrap {
-  padding-inline: max(24px, calc((100% - #{$content}) / 2));
+  width: 100%;
+  max-width: $content;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @include respond(sm) {
+    padding: 0 16px;
+  }
 }
 
 .page {
@@ -294,12 +301,16 @@ $breakpoint-xs: 400px;
 @include respond(sm) {
   .page { padding-bottom: 200px; }
   .login { padding-block: 40px 40px; }
+  .login__grid { gap: 20px; }
   .login__card { padding: 28px 20px; }
-  .login__visual { display: none; }
   .login__label { font-size: 13px; }
   .login__input { font-size: 16px; }
   .login__remember-text,
   .login__link { font-size: 13px; }
   .login__options { flex-wrap: wrap; }
   .login__submit { align-self: stretch; }
+}
+
+@include respond(xs) {
+  .page { padding: 0 16px 360px 16px; }
 }

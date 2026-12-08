@@ -2,6 +2,30 @@ $yellow: #e6a817;
 $dark: #0d1117;
 $electric: #00b4ff;
 
+$breakpoint-macbook: 1600px;
+$breakpoint-lg: 1200px;
+$breakpoint-md: 900px;
+$breakpoint-sm: 600px;
+$breakpoint-xs: 400px;
+
+@mixin respond($bp) {
+  @if $bp == macbook {
+    @media (max-width: $breakpoint-macbook) { @content; }
+  }
+  @if $bp == lg {
+    @media (max-width: $breakpoint-lg) { @content; }
+  }
+  @if $bp == md {
+    @media (max-width: $breakpoint-md) { @content; }
+  }
+  @if $bp == sm {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+  @if $bp == xs {
+    @media (max-width: $breakpoint-xs) { @content; }
+  }
+}
+
 @property --angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -66,7 +90,7 @@ $electric: #00b4ff;
     color: #fff;
   }
 
-  &__title { font-size: 1.3rem; margin: 0; }
+  &__title { font-size: 1.4rem; margin: 0 0 10px 0; }
 
   &__stars { display: flex; gap: 4px; }
 
@@ -74,11 +98,12 @@ $electric: #00b4ff;
   &__star--active {
     background: none;
     border: 0;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     cursor: pointer;
     transition: transform 0.15s;
     &:hover { transform: scale(1.2); }
   }
+
   &__star { color: #3a4150; }
   &__star--active { color: $yellow; }
 
@@ -122,3 +147,15 @@ $electric: #00b4ff;
     &:hover { box-shadow: 0 0 16px rgba($yellow, 0.6); }
   }
 }
+
+
+@include respond(sm) {
+  .modal__title { font-size: 1.2rem; }
+  .modal__star,
+  .modal__star--active {
+    font-size: 1.4rem;
+    &:hover { transform: scale(1.1); } }
+  .modal__input { font-size: 0.8rem; }
+  .modal__cancel,
+  .modal__submit { font-size: 0.68rem; }
+};

@@ -64,7 +64,6 @@ $breakpoint-xs: 400px;
   }
 }
 
-
 // ---------- Button ----------
 .btn {
   display: inline-flex;
@@ -101,7 +100,6 @@ $breakpoint-xs: 400px;
     color: #fff;
   }
 }
-
 
 // ---------- Header ----------
 .header {
@@ -196,7 +194,7 @@ $breakpoint-xs: 400px;
   .header__nav { display: none; }
   .header__toggle:checked ~ .header__nav {
     position: absolute;
-    top: calc(100% + 4px);
+    top: calc(100% + 1px);
     right: 0;
     left: 0;
     display: flex;
@@ -204,7 +202,7 @@ $breakpoint-xs: 400px;
     align-items: flex-start;
     gap: 12px;
     padding: 24px 12px;
-    border-radius: 16px;
+    border-radius: 0 0 16px 16px;
     background: #fff;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
   }

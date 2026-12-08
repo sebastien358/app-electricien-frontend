@@ -27,7 +27,7 @@ $breakpoint-xs: 400px;
     @media (max-width: $breakpoint-sm) { @content; }
   }
   @if $bp == xs {
-    @media (max-width: $breakpoint-sm) { @content; }
+    @media (max-width: $breakpoint-xs) { @content; }
   }
 }
 
@@ -361,4 +361,8 @@ $breakpoint-xs: 400px;
   .form__textarea { font-size: 16px; }
   .form__consent-text { font-size: 13px; }
   .form__submit { align-self: stretch; justify-content: space-between; }
+}
+
+@include respond(xs) {
+  .page { padding: 0 16px 340px 16px; }
 }
