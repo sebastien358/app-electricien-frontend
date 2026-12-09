@@ -35,6 +35,11 @@ $breakpoint-xs: 400px;
   width: 100%;
   max-width: $content;
   margin: 0 auto;
+  padding: 0 24px;
+
+  @include respond(sm) {
+    padding: 0 0;
+  }
 }
 
 .page {
