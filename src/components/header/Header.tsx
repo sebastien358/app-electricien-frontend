@@ -3,11 +3,21 @@
 import styles from "./Header.module.scss";
 
 import Link from "next/link";
-import {usePathname} from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
+import {useAuthStore} from "@/stores/auth.store";
 
 export default function Header() {
 
+    const { logout, token } = useAuthStore()
+
     const pathname = usePathname()
+
+    const router = useRouter()
+
+    const handleLogout = () => {
+        logout()
+        router.push('/')
+    }
 
     return (
         <main className={styles['page']}>
@@ -21,7 +31,11 @@ export default function Header() {
                     <Link className={`${styles['header__link']} ${pathname === '/' ? styles['header__link--active'] : ''}`} href="/">Accueil</Link>
                     <Link className={`${styles['header__link']} ${pathname === '/services' ? styles['header__link--active'] : ''}`}  href="/services">Services</Link>
                     <Link className={`${styles['header__link']} ${pathname === '/contact' ? styles['header__link--active'] : ''}`} href="/contact">Contact</Link>
-                    <Link className={`${styles['header__link']} ${pathname === '/login' ? styles['header__link--active'] : ''}`} href="/login">Connexion</Link>
+                    {token ? (
+                        <Link className={`${styles['header__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
+                    ) : (
+                        <Link className={`${styles['header__link']} ${pathname === '/login' ? styles['header__link--active'] : ''}`} href="/login">Connexion</Link>
+                    )}
                     <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="/contact">Demander un devis</Link>
                 </nav>
             </header>

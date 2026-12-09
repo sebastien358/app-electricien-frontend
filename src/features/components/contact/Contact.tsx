@@ -111,7 +111,7 @@ export default function Contact() {
                           </span>
                             <div>
                                 <h3 className={styles['info__title']}>Zone d'intervention</h3>
-                                <p className={styles['info__text']}>Normandie et Île-de-France</p>
+                                <p className={styles['info__text']}>Bernay et en Normandie</p>
                             </div>
                         </div>
                         <div className={styles['info']}>

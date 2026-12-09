@@ -5,6 +5,8 @@ $muted: #5d6470;
 $cream: #f8f5ef;
 $grey: #eef0f3;
 $electric: #00BFFF;
+$logout: #e53935;
+$logout-hover: #ff5252;
 $content: 1040px;
 
 $breakpoint-macbook: 1600px;
@@ -27,7 +29,7 @@ $breakpoint-xs: 400px;
     @media (max-width: $breakpoint-sm) { @content; }
   }
   @if $bp == xs {
-    @media (max-width: $breakpoint-sm) { @content; }
+    @media (max-width: $breakpoint-xs) { @content; }
   }
 }
 
@@ -181,6 +183,21 @@ $breakpoint-xs: 400px;
     border-radius: 999px;
     font-size: 0.7rem;
   }
+
+  &__link--logout {
+    color: $logout;
+    font-weight: 800;
+    font-size: 0.7rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-shadow: none;
+
+    &:hover {
+      color: $logout-hover;
+      text-shadow: none;
+    }
+  }
 }
 
 // ---------- Responsive ----------
@@ -210,7 +227,8 @@ $breakpoint-xs: 400px;
   .btn--dark { font-size: 0.8rem; }
 }
 
-
-
+@include respond(sm) {
+  .header__burger { display: flex; width: 36px; height: 36px; min-width: 36px; min-height: 36px; gap: 4px; }
+}
 
 

@@ -27,7 +27,7 @@ export default function Footer() {
                 <div className={styles['footer__top']}>
                     <div className={styles['footer__brand']}>
                         <span className={styles['logo']}>Fab<svg className={styles['logo__bolt']} viewBox="0 0 24 24"><circle className={styles['logo__ring']} cx="12" cy="12" r="9"/><path className={styles['logo__flash']} d="M13 4L7 13h4l-1 7 7-10h-4z"/></svg>Elec</span>
-                        <p className={styles['footer__text']}>Électriciens résidentiels et professionnels à Rugles et en Normandie depuis 2009.</p>
+                        <p className={styles['footer__text']}>Électricien résidentiels et professionnel à Bernay et en Normandie depuis 2009.</p>
                     </div>
                     <div className={styles['footer__links']}>
                         <div className={styles['footer__col']}>

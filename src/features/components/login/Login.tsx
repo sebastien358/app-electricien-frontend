@@ -1,17 +1,61 @@
 "use client";
 
-import { useState, type FormEvent } from 'react';
-import Link from 'next/link';
 import styles from './Login.module.scss';
+
+import {LoginFormData, useAuthStore} from "@/stores/auth.store";
+import { useRouter } from "next/navigation";
+import { useState } from 'react';
+import {zodResolver} from "@hookform/resolvers/zod";
+import {useForm} from "react-hook-form";
+import Link from 'next/link';
+import {z} from "zod"
+
+const DELAY_TIMEOUT = 2000
+
+const schema = z.object({
+    email: z
+        .string().email({ message: 'Email invalide' }),
+    password: z
+        .string({ message: 'Mot de passe requis' })
+        .min(6, { message: 'Le mot de passe doit faire au moins 6 caractères' })
+        .max(50, { message: 'Le mot de passe doit faire au maximum 50 caractères' })
+});
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
-    const [error, setError] = useState('');
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setError('');
-    };
+    const { register, handleSubmit, reset, formState: { isSubmitted } } = useForm({
+        resolver: zodResolver(schema)
+    })
+
+    const { userExisting, login, resetSuccess, resetError, successMessage, errorMessage } = useAuthStore()
+
+    const onSubmit = async (data: LoginFormData) => {
+        try {
+            await userExisting(data)
+            await login(data)
+            handleSuccess()
+        } catch (err: any) {
+            handleError()
+        }
+    }
+
+    const router = useRouter()
+
+    const handleSuccess = () => {
+        setTimeout(() => {
+            resetSuccess()
+            router.push('/')
+            reset()
+        }, DELAY_TIMEOUT)
+    }
+
+    const handleError = () => {
+        setTimeout(() => {
+            resetError()
+            reset(undefined, { keepValues: true })
+        }, DELAY_TIMEOUT)
+    }
 
     return (
         <main className={styles['page']}>
@@ -21,26 +65,26 @@ export default function Login() {
                         <h1 className={styles['login__title']}>Espace artisan.</h1>
                         <p className={styles['login__text']}>Accès réservé. Connectez-vous pour gérer les demandes de devis reçues sur le site.</p>
 
-                        <form className={styles['login__form']} onSubmit={handleSubmit} noValidate={false}>
-                            {error && (
-                                <p className={styles['login__error']} role="alert">{error}</p>
-                            )}
-
+                        <form className={styles['login__form']} onSubmit={handleSubmit(onSubmit)}>
+                            {errorMessage && (<p className={styles['login__error']} role="alert">{errorMessage}</p>)}
+                            {successMessage && (<p className={styles['login__success']} role="alert">{successMessage}</p>)}
                             <div className={styles['login__field']}>
                                 <label className={styles['login__label']} htmlFor="email">E-mail</label>
-                                <input className={styles['login__input']} id="email" name="email" type="email" autoComplete="email" placeholder="vous@exemple.fr" required />
+                                <input {...register('email')} className={styles['login__input']} id="email" name="email" type="email" placeholder="vous@exemple.fr" required />
                             </div>
 
                             <div className={styles['login__field']}>
                                 <label className={styles['login__label']} htmlFor="password">Mot de passe</label>
                                 <div className={styles['login__password']}>
                                     <input
+                                        {...register('password')}
                                         className={styles['login__input']}
                                         id="password"
                                         name="password"
                                         type={showPassword ? 'text' : 'password'}
-                                        autoComplete="current-password"
                                         placeholder="••••••••"
+                                        minLength={6}
+                                        maxLength={50}
                                         required
                                     />
                                     <button
@@ -67,8 +111,8 @@ export default function Login() {
                                 <Link className={styles['login__link']} href="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
                             </div>
 
-                            <button className={styles['login__submit']} type="submit">
-                                Se connecter
+                            <button className={styles['login__submit']} type="submit" disabled={isSubmitted}>
+                                {isSubmitted ? 'Chargement…' : 'Se connecter'}
                                 <span className={styles['login__submit-icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
                             </button>
                         </form>
@@ -76,12 +120,12 @@ export default function Login() {
 
                     <aside className={styles['login__visual']}>
                         <div className={styles['login__badge']}>
-                        <span className={styles['login__badge-icon']}>
-                          <svg className={styles['login__badge-svg']} viewBox="0 0 24 24">
-                            <rect x="5" y="11" width="14" height="10" rx="2" />
-                            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                          </svg>
-                        </span>
+                            <span className={styles['login__badge-icon']}>
+                              <svg className={styles['login__badge-svg']} viewBox="0 0 24 24">
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                              </svg>
+                            </span>
                             <span className={styles['login__badge-label']}>Accès réservé</span>
                         </div>
                         <div className={styles['login__caption']}>
@@ -92,6 +136,5 @@ export default function Login() {
                 </div>
             </section>
         </main>
-
     );
 }

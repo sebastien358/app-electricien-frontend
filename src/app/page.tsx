@@ -49,7 +49,7 @@ export default function Page() {
               <div className={styles['hero__avatars']}>
                 <i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i>
               </div>
-              <span className={styles['hero__badge-label']}>Professionel certifié</span>
+              <span className={styles['hero__badge-label']}>professionnel certifié</span>
             </div>
 
             <div className={styles['hero__content']}>
@@ -69,11 +69,11 @@ export default function Page() {
         <section className={styles['about']}>
           <div className={styles['about__top']}>
             <h2 className={styles['title']}>Des électriciens d'abord.<br />Pas des vendeurs.</h2>
-            <p className={styles['about__text']}>DelcelElec a démarré en 2009 avec un seul camion et une règle simple : expliquer le chantier en langage clair, le chiffrer honnêtement, et laisser le tableau mieux étiqueté qu'on l'a trouvé. Seize ans plus tard, cette règle dirige toujours l'entreprise.</p>
+            <p className={styles['about__text']}>FabElec a démarré en 2009 avec un seul camion et une règle simple : expliquer le chantier en langage clair, le chiffrer honnêtement, et laisser le tableau mieux étiqueté que quand on l'a trouvé. Seize ans plus tard, cette règle dirige toujours l'entreprise.</p>
           </div>
           <div className={styles['about__grid']}>
             <div className={`${styles['about__image']} ${styles['about__image--left']}`}>
-              <Image src={ImgCablesElec} alt={'Image de cables électrique'} width={1200} height={800} />
+              <Image src={ImgCablesElec} alt={'Image de câbles électriques'} width={1200} height={800} />
             </div>
             <div className={`${styles['about__stat']} ${styles['about__stat--100']}`}>
               <strong className={styles['about__value']}>100%</strong>
@@ -99,12 +99,12 @@ export default function Page() {
               <Image src={ImgRecharged} alt={'Borne de recharge pour voiture électrique'} width={1200} height={800} />
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Installation borne de recharge</h3>
+                <h3 className={styles['services__title']}>Installation de borne de recharge</h3>
                 <p className={styles['services__text']}>Rechargez votre voiture électrique à la maison, en toute sécurité, avec une borne adaptée à votre installation et à votre véhicule.</p>
               </div>
             </article>
             <article className={`${styles['services__card']} ${styles['services__card--wiring']}`}>
-              <Image src={ImgRenovElec} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
+              <Image src={ImgRenovElec} alt={'Rénovation électrique'} width={1200} height={800} />
               <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
               <div className={styles['services__body']}>
                 <h3 className={styles['services__title']}>Rénovation électrique complète</h3>
@@ -183,7 +183,7 @@ export default function Page() {
             </article>
             <article className={styles['reviews__card']}>
               <span className={styles['reviews__stars']}>★★★★★</span>
-              <p className={styles['reviews__text']}>Il nous a posé des spots dans le salon et l'éclairage extérieur, tout est câblé propre, avec variateur, et il nous a tout expliqué avant de commencer. Travail soigné, devis respecté, on est ravis.</p>
+              <p className={styles['reviews__text']}>Il nous a posé des spots dans le salon et l'éclairage extérieur, tout est câblé proprement, avec variateur, et il nous a tout expliqué avant de commencer. Travail soigné, devis respecté, on est ravis.</p>
               <div className={styles['reviews__author']}>
                 <i className={styles['reviews__avatar']}></i>
                 <div>
@@ -194,7 +194,7 @@ export default function Page() {
             </article>
           </div>
           <div className={styles['reviews__add']}>
-            <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>Ajout témoignage</button>
+            <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>Ajouter un témoignage</button>
           </div>
           <TestimonialModal open={open} onClose={onClose} />
         </section>

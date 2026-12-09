@@ -127,7 +127,7 @@ $breakpoint-xs: 400px;
     gap: 8px;
   }
   &__label {
-    font-size: 12px;
+    font-size: 0.9rem;
     font-weight: 600;
   }
   &__input,
@@ -140,7 +140,7 @@ $breakpoint-xs: 400px;
     border-radius: 12px;
     background: #fff;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 1rem;
     color: $ink;
     transition: border-color 0.15s, box-shadow 0.15s;
 
@@ -159,14 +159,12 @@ $breakpoint-xs: 400px;
   &__select {
     appearance: none;
     padding-right: 40px;
-    background:
-            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center / 14px no-repeat,
-            #fff;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center / 14px no-repeat, #fff;
   }
   &__textarea {
-    min-height: 150px;
-    resize: vertical;
+    height: 150px;
     line-height: 1.5;
+    resize: none;
   }
   &__consent {
     display: flex;
@@ -351,14 +349,15 @@ $breakpoint-xs: 400px;
 
 @include respond(sm) {
   .page { padding: 0 20px 180px 20px; }
-  .intro__title { text-align: center; margin: 0 auto; font-size: 2rem; }
+  .intro__title { text-align: center; margin: 0 auto; font-size: 1.8rem; }
   .intro__text { text-align: center; }
   .form { padding: 24px 20px; }
   .form__row { grid-template-columns: 1fr; }
   .form__label { font-size: 13px; }
   .form__input,
   .form__select,
-  .form__textarea { font-size: 16px; }
+  .form__textarea { font-size: 0.8rem; }
+  .form__textarea { height: 120px; }
   .form__consent-text { font-size: 13px; }
   .form__submit { align-self: stretch; justify-content: space-between; }
 }
