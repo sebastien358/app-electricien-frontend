@@ -568,172 +568,6 @@ $breakpoint-xs: 400px;
   }
 }
 
-// ---------- Reviews Loader ----------
-
-.reviews-loader {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin: 120px 0;
-}
-
-.loader {
-  --color-1: #ddd;
-  --color-2: #00BFFF;
-  --size: 1px;
-  width: calc(31 * var(--size));
-  height: calc(31 * var(--size));
-  border: calc(5 * var(--size)) solid var(--color-1);
-  border-bottom-color: var(--color-2);
-  border-radius: 50%;
-  display: inline-block;
-  box-sizing: border-box;
-  animation: rotation 1s linear infinite;
-
-  @include respond(sm) {
-    width: calc(29 * var(--size));
-    height: calc(29 * var(--size));
-  }
-}
-
-@keyframes rotation {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-
-// ---------- Reviews ----------
-.reviews {
-  padding-top: 80px;
-
-  &__nav {
-    display: flex;
-    gap: 8px;
-  }
-  &__btn {
-    width: 42px;
-    height: 42px;
-    border: 1px solid #d5d8de;
-    border-radius: 50%;
-    background: #fff;
-    font-size: 16px;
-    color: $muted;
-    cursor: pointer;
-
-    &--active {
-      border-color: $ink;
-      background: $ink;
-      color: #fff;
-    }
-  }
-
-  &__add {
-    margin-top: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  &__btn__add {
-    font-size: 0.70rem;
-    border: 1px solid #d5d8de;
-    border-radius: 6px;
-    background: #fff;
-    padding: 0.6rem;
-    color: $muted;
-    cursor: pointer;
-    transition: all 250ms ease;
-    &:hover {
-      transform: translateY(-2px);
-    }
-  }
-
-  &__list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    align-items: start;
-    gap: 30px;
-    margin-top: 48px;
-  }
-  &__card {
-    position: relative;
-    padding: 22px 22px 60px;
-    border-radius: 14px;
-    background: $grey;
-  }
-  &__stars {
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: $yellow;
-  }
-
-  &__stars--off {
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: $yellow;
-    opacity: 0.4;
-  }
-
-  &__text {
-    margin: 14px 0 0;
-    font-size: 12px;
-    line-height: 1.55;
-  }
-  &__author {
-    position: absolute;
-    left: 36px;
-    bottom: -24px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 18px;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-
-    &--yellow { background: $yellow; }
-  }
-
-  &__avatar {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #cbd5e1, #64748b);
-  }
-  &__name {
-    display: block;
-    font-size: 10px;
-  }
-  &__role {
-    display: block;
-    font-size: 9px;
-    color: $muted;
-  }
-}
-
-// ---------- Reviews Empty ----------
-
-.reviews__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 50px auto 0 auto;
-  gap: 12px;
-  padding: 20px 0;
-  background: #f8f9fa;
-  border: 2px dashed #ddd;
-  border-radius: 16px;
-  text-align: center;
-  color: #6b7280;
-  font-size: 12px;
-  max-width: 500px;
-}
-
 // ---------- Responsive ----------
 
 @include respond(macbook) { .hero { padding-top: 15px; } }
@@ -777,12 +611,6 @@ $breakpoint-xs: 400px;
   .features__intro { max-width: none; font-size: 13px; }
   .features__text { font-size: 12px; }
   .features__title { font-size: 15px; }
-
-  .reviews { padding-top: 60px; }
-  .reviews__list { grid-template-columns: 1fr; gap: 44px; margin-top: 36px; }
-  .reviews__text { font-size: 14px; }
-  .reviews__name { font-size: 12px; }
-  .reviews__role { font-size: 11px; }
 }
 
 @include respond(sm) {
@@ -825,8 +653,6 @@ $breakpoint-xs: 400px;
 
   .features { padding-top: 64px; }
   .features__image { height: 200px; }
-
-  .reviews-loader { margin: 80px 0; }
 }
 
 @include respond(xs) {

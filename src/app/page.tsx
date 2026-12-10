@@ -2,8 +2,6 @@
 
 import styles from "./page.module.scss";
 
-import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
-import {useTestimonialStore} from "@/stores/testimonial.store";
 import ImgHero from '@/assets/images/img-hero.jpg'
 import ImgCablesElec from '@/assets/images/img-cables.webp'
 import ImgTableau from '@/assets/images/tableau-elec.jpeg'
@@ -11,19 +9,11 @@ import ImgRecharged from '@/assets/images/recharged-car.jpg'
 import ImgLightFixture from '@/assets/images/light-fixture.jpg'
 import ImgRenovElec from '@/assets/images/renov-elec.jpg'
 import ImgFeature from '@/assets/images/img-feature.jpeg'
-import {useEffect, useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Reviews from "@/components/reviews/Reviews";
 
 export default function Page() {
-
-  {/* Menu mobile */}
-
-  const [open, setOpen] = useState<boolean>(false)
-
-  const onClose = () => {
-    setOpen(false)
-  }
 
   {/* Services */}
 
@@ -32,14 +22,6 @@ export default function Page() {
     {id: 2, title: 'Rénovation électrique complète', text: 'Rénovation complète ou partielle pour les maisons anciennes encore en câblage ancien ou en aluminium.', image: ImgRenovElec, alt: 'Rénovation électrique'},
     {id: 3, title: 'Éclairage design &amp; installation', text: 'Spots encastrés, circuits avec variateur et éclairage extérieur, câblés et finis proprement.', image: ImgLightFixture, alt: 'Tableau électrique nouvelle norme'}
   ]
-
-  {/* Store testimonial */}
-
-  const { testimonialList, previousPage, nextPage, testimonials, isLoading, current, pages } = useTestimonialStore()
-
-  useEffect(() => {
-      testimonialList()
-  }, [testimonialList])
 
   return (
       <main className={styles['page']}>
@@ -154,56 +136,7 @@ export default function Page() {
           </div>
         </section>
         {/* REVIEWS */}
-        <section className={styles['reviews']}>
-          <div className={styles['section-head']}>
-            <h2 className={styles['title']}>
-              La confiance des propriétaires<br />dans leurs moments les plus difficiles.
-            </h2>
-            <div className={styles['reviews__nav']}>
-              <button className={`${styles['reviews__btn']} ${current === 1 ? styles['reviews__btn--active'] : ''}`} onClick={previousPage}>&larr;</button>
-              <button className={`${styles['reviews__btn']} ${current === pages ? styles['reviews__btn--active'] : ''}`} disabled={current === pages} onClick={nextPage}>&rarr;</button>
-            </div>
-          </div>
-          {isLoading ? (
-              <div className={styles['reviews-loader']}>
-                <span className={styles['loader']}></span>
-              </div>
-          ) : !isLoading && testimonials.length > 0 ? (
-              <div className={styles['reviews__list']}>
-                {testimonials.map((t: any) =>
-                    <article key={t.id} className={styles['reviews__card']}>
-                      <span className={styles['reviews__stars']}>{'★'.repeat(t.rating)}
-                        <span className={styles['reviews__stars--off']}>{'★'.repeat(5 - t.rating)}</span>
-                      </span>
-                      <p className={styles['reviews__text']}>{t.testimonial}</p>
-                      <div className={styles['reviews__author']}>
-                        {t?.pictures?.length > 0 ? (
-                            <Image src={t?.pictures?.[0]?.url} alt={'Image du client'} className={styles['reviews__avatar']} height={30} width={30} />
-                        ) : (
-                            <i className={styles['reviews__avatar']}></i>
-                        )}
-                        <div>
-                          <strong className={styles['reviews__name']}>{t.name}</strong>
-                          <span className={styles['reviews__role']}>{t.workType}</span>
-                        </div>
-                      </div>
-                    </article>
-                )}
-              </div>
-          ) : (
-              <div className={styles['reviews__empty']}>
-                <span>⭐</span>
-                <span>Aucun témoignage pour le moment.</span>
-                <span>Soyez le premier à partager votre expérience !</span>
-              </div>
-          )}
-          <div className={styles['reviews__add']}>
-            <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>
-              Ajouter un témoignage
-            </button>
-          </div>
-          <TestimonialModal open={open} onClose={onClose} />
-        </section>
+        <Reviews />
       </main>
   );
 }
