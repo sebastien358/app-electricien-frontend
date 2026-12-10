@@ -5,7 +5,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL as string
 
 export async function axiosTestimonialAdd(formData: FormData) {
     try {
-        const response = await axios.post(`${BASE_URL}/api/testimonial/add`, formData)
+        const response = await axios.post(`${BASE_URL}/api/testimonials/add`, formData)
         if (response.status >= 200 && response.status < 300) {
             return response.data
         }

@@ -231,16 +231,16 @@ $breakpoint-xs: 400px;
 }
 
 @include respond(sm) {
-  .modal__title { font-size: 1.2rem; }
-  .modal__content,
+  .modal__title { font-size: 1.1rem; margin: 0 0 5px 0; }
+  .modal__content { padding: 22px; gap: 12px; }
   .modal__form { gap: 12px; }
   .modal__star,
-  .modal__star--active { font-size: 1.4rem;
+  .modal__star--active { font-size: 1.2rem;
     &:hover { transform: scale(1.1); } }
   .modal__input { font-size: 0.8rem; }
-  .modal-file__filename, .modal-file__label { font-size: 0.8rem;  }
+  .modal-file__filename, .modal-file__label { font-size: 0.75rem;  }
   .modal__message { font-size: 0.8rem; }
   .modal__cancel,
-  .modal__submit { font-size: 0.68rem; }
+  .modal__submit { font-size: 0.65rem; }
 };
 

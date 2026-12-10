@@ -5,6 +5,7 @@ $muted: #5d6470;
 $cream: #f8f5ef;
 $grey: #eef0f3;
 $line: #e3e5e9;
+$error-msg: #FF0000FF;
 $content: 1040px;
 
 $breakpoint-macbook: 1600px;
@@ -157,14 +158,13 @@ $breakpoint-xs: 400px;
       border-color: $yellow;
       box-shadow: 0 0 0 3px rgba($yellow, 0.25);
     }
-    &:user-invalid {
-      border-color: #d64545;
-    }
   }
+
   &__select {
     appearance: none;
     padding-right: 40px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center / 14px no-repeat, #fff;
+    color: #9aa0aa;
   }
   &__textarea {
     height: 150px;
@@ -185,6 +185,14 @@ $breakpoint-xs: 400px;
   &__consent-text {
     font-size: 12px;
     color: $muted;
+  }
+  &__message {
+    text-align: center;
+  }
+  &__message--error {
+    color: $error-msg;
+    font-weight: 500;
+    font-size: 0.9rem;
   }
   &__submit {
     display: inline-flex;
@@ -357,13 +365,15 @@ $breakpoint-xs: 400px;
   .intro__title { text-align: center; margin: 0 auto; font-size: 1.8rem; }
   .intro__text { text-align: center; }
   .form { padding: 24px 20px; }
-  .form__row { grid-template-columns: 1fr; }
-  .form__label { font-size: 13px; }
+  .form__body { gap: 15px; }
+  .form__row { grid-template-columns: 1fr; gap: 15px; }
+  .form__label { font-size: 12px; }
   .form__input,
   .form__select,
   .form__textarea { font-size: 0.8rem; }
   .form__textarea { height: 120px; }
   .form__consent-text { font-size: 13px; }
+  .form__message--error { font-size: 0.8rem; }
   .form__submit { align-self: stretch; justify-content: space-between; }
 }
 

@@ -10,6 +10,9 @@
 
  const DELAY_TIMEOUT = 2000
 
+ const FILE_SIZE = 2 * 1024 * 1024;
+ const FILE_ACCEPT = ['image/jpeg', 'image/png', 'image/webp'];
+
  const testimonialSchema = z.object({
      rating: z
          .coerce.number({ message: 'Une note est requise' }),
@@ -23,13 +26,14 @@
          .max(40, { message: 'Le type de chantier doit faire au maximum 40 caractères' }),
      picture: z
          .instanceof(File)
+         .refine((f) => f.size <= FILE_SIZE, { message: 'Image trop lourde (2 Mo max)' })
+         .refine((f) => FILE_ACCEPT.includes(f.type), { message: 'Formats acceptés : JPG, PNG, WEBP' })
          .optional(),
      testimonial: z
          .string({ message: 'Votre témoignage est requis' }).trim()
          .min(30, { message: 'Votre témoignage doit faire au moins 30 caractères' })
          .max(220, { message: 'Votre témoignage doit faire au maximum 220 caractères' }),
  });
-
 
 type ModalProps = { open: boolean; onClose: () => void }
 
@@ -111,15 +115,12 @@ export default function TestimonialModal({ open, onClose }: ModalProps) {
                                     </button>
                                 ))}
                             </div>
-                            {errors && (<small className={styles['error-field']}>{errors.rating?.message}</small>)}
                         </div>
                         <div className={styles['modal__fields']}>
-                            <input {...register('name')} className={styles['modal__input']} type={"text"} placeholder="Votre nom" />
-                            {errors && (<small className={styles['error-field']}>{errors.name?.message}</small>)}
+                            <input {...register('name')} className={styles['modal__input']} type={"text"} placeholder="Votre nom" minLength={3} maxLength={50} required />
                         </div>
                         <div className={styles['modal__fields']}>
-                            <input {...register('workType')} className={styles['modal__input']} type={"text"} placeholder="Type de chantier (ex : tableau électrique)" />
-                            {errors && (<small className={styles['error-field']}>{errors.workType?.message}</small>)}
+                            <input {...register('workType')} className={styles['modal__input']} type={"text"} placeholder="Type de chantier (ex : tableau électrique)" minLength={3} maxLength={40} required />
                         </div>
                         <div className={styles['modal__fields']}>
                             <label className={styles['modal-file__label']}>
@@ -129,8 +130,7 @@ export default function TestimonialModal({ open, onClose }: ModalProps) {
                             </label>
                         </div>
                         <div className={styles['modal__fields']}>
-                            <textarea {...register('testimonial')} className={styles['modal__input']} rows={4} placeholder="Votre témoignage" />
-                            {errors && (<small className={styles['error-field']}>{errors.testimonial?.message}</small>)}
+                            <textarea {...register('testimonial')} className={styles['modal__input']} rows={4} placeholder="Votre témoignage" minLength={30} maxLength={220} required />
                         </div>
                         <div className={styles['modal__message']}>
                             {successMessage && (<p className={styles['modal__message--success']}>{successMessage}</p>)}
