@@ -3,25 +3,43 @@
 import styles from "./page.module.scss";
 
 import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
-import ImgHero  from '@/assets/images/img-hero.jpg'
+import {useTestimonialStore} from "@/stores/testimonial.store";
+import ImgHero from '@/assets/images/img-hero.jpg'
 import ImgCablesElec from '@/assets/images/img-cables.webp'
 import ImgTableau from '@/assets/images/tableau-elec.jpeg'
 import ImgRecharged from '@/assets/images/recharged-car.jpg'
 import ImgLightFixture from '@/assets/images/light-fixture.jpg'
 import ImgRenovElec from '@/assets/images/renov-elec.jpg'
 import ImgFeature from '@/assets/images/img-feature.jpeg'
-
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Page() {
 
+  {/* Menu mobile */}
+
   const [open, setOpen] = useState<boolean>(false)
 
-  function onClose() {
+  const onClose = () => {
     setOpen(false)
   }
+
+  {/* Services */}
+
+  const services = [
+    {id: 1, title: 'Installation de borne de recharge', text: 'Rechargez votre voiture électrique à la maison, en toute sécurité, avec une borne adaptée à votre installation et à votre véhicule.', image: ImgRecharged, alt: 'Borne de recharge pour voiture électrique'},
+    {id: 2, title: 'Rénovation électrique complète', text: 'Rénovation complète ou partielle pour les maisons anciennes encore en câblage ancien ou en aluminium.', image: ImgRenovElec, alt: 'Rénovation électrique'},
+    {id: 3, title: 'Éclairage design &amp; installation', text: 'Spots encastrés, circuits avec variateur et éclairage extérieur, câblés et finis proprement.', image: ImgLightFixture, alt: 'Tableau électrique nouvelle norme'}
+  ]
+
+  {/* Store testimonial */}
+
+  const { testimonialList, previousPage, nextPage, testimonials, isLoading, current, pages } = useTestimonialStore()
+
+  useEffect(() => {
+      testimonialList()
+  }, [testimonialList])
 
   return (
       <main className={styles['page']}>
@@ -95,30 +113,16 @@ export default function Page() {
             <Link className={`${styles['btn']} ${styles['btn--yellow']} ${styles['btn--sm']}`} href="/services">Voir nos services<span className={styles['btn__icon']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></Link>
           </div>
           <div className={styles['services__list']}>
-            <article className={`${styles['services__card']} ${styles['services__card--panel']}`}>
-              <Image src={ImgRecharged} alt={'Borne de recharge pour voiture électrique'} width={1200} height={800} />
-              <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-              <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Installation de borne de recharge</h3>
-                <p className={styles['services__text']}>Rechargez votre voiture électrique à la maison, en toute sécurité, avec une borne adaptée à votre installation et à votre véhicule.</p>
-              </div>
-            </article>
-            <article className={`${styles['services__card']} ${styles['services__card--wiring']}`}>
-              <Image src={ImgRenovElec} alt={'Rénovation électrique'} width={1200} height={800} />
-              <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-              <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Rénovation électrique complète</h3>
-                <p className={styles['services__text']}>Rénovation complète ou partielle pour les maisons anciennes encore en câblage ancien ou en aluminium.</p>
-              </div>
-            </article>
-            <article className={`${styles['services__card']} ${styles['services__card--lighting']}`}>
-              <Image src={ImgLightFixture} alt={'Tableau électrique nouvelle norme'} width={1200} height={800} />
-              <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-              <div className={styles['services__body']}>
-                <h3 className={styles['services__title']}>Éclairage design &amp; installation</h3>
-                <p className={styles['services__text']}>Spots encastrés, circuits avec variateur et éclairage extérieur, câblés et finis proprement.</p>
-              </div>
-            </article>
+            {services.map((s: any) =>
+                <article key={s.id} className={`${styles['services__card']} ${styles['services__card--panel']}`}>
+                  <Image src={s.image} alt={s.alt} width={1200} height={800} />
+                  <span className={styles['services__arrow']}><svg className={styles['icon-arrow']} viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+                  <div className={styles['services__body']}>
+                    <h3 className={styles['services__title']}>{s.title}</h3>
+                    <p className={styles['services__text']}>{s.text}</p>
+                  </div>
+                </article>
+            )}
           </div>
         </section>
         {/* FEATURES */}
@@ -152,49 +156,51 @@ export default function Page() {
         {/* REVIEWS */}
         <section className={styles['reviews']}>
           <div className={styles['section-head']}>
-            <h2 className={styles['title']}>La confiance des propriétaires<br />dans leurs moments les plus difficiles.</h2>
+            <h2 className={styles['title']}>
+              La confiance des propriétaires<br />dans leurs moments les plus difficiles.
+            </h2>
             <div className={styles['reviews__nav']}>
-              <button className={styles['reviews__btn']} type="button">&larr;</button>
-              <button className={`${styles['reviews__btn']} ${styles['reviews__btn--active']}`} type="button">&rarr;</button>
+              <button className={`${styles['reviews__btn']} ${current === 1 ? styles['reviews__btn--active'] : ''}`} onClick={previousPage}>&larr;</button>
+              <button className={`${styles['reviews__btn']} ${current === pages ? styles['reviews__btn--active'] : ''}`} disabled={current === pages} onClick={nextPage}>&rarr;</button>
             </div>
           </div>
-          <div className={styles['reviews__list']}>
-            <article className={styles['reviews__card']}>
-              <span className={styles['reviews__stars']}>★★★★★</span>
-              <p className={styles['reviews__text']}>Le tableau disjonctait à 23h et quelqu'un était à notre porte en quarante minutes. Réparé correctement, sans nous vendre quoi que ce soit dont nous n'avions pas besoin.</p>
-              <div className={styles['reviews__author']}>
-                <i className={styles['reviews__avatar']}></i>
-                <div>
-                  <strong className={styles['reviews__name']}>R. Leroy</strong>
-                  <span className={styles['reviews__role']}>Locataire commercial</span>
-                </div>
+          {isLoading ? (
+              <div className={styles['reviews-loader']}>
+                <span className={styles['loader']}></span>
               </div>
-            </article>
-            <article className={styles['reviews__card']}>
-              <span className={styles['reviews__stars']}>★★★★★</span>
-              <p className={styles['reviews__text']}>Il a refait tout le tableau de notre vieille maison, il nous a tout expliqué en langage clair, il a laissé le chantier propre, et le devis n'a pas bougé d'un euro. Un vrai pro, on recommande les yeux fermés.</p>
-              <div className={`${styles['reviews__author']} ${styles['reviews__author--yellow']}`}>
-                <i className={styles['reviews__avatar']}></i>
-                <div>
-                  <strong className={styles['reviews__name']}>D. Martin</strong>
-                  <span className={styles['reviews__role']}>Propriétaire - Bernay</span>
-                </div>
+          ) : !isLoading && testimonials.length > 0 ? (
+              <div className={styles['reviews__list']}>
+                {testimonials.map((t: any) =>
+                    <article key={t.id} className={styles['reviews__card']}>
+                      <span className={styles['reviews__stars']}>{'★'.repeat(t.rating)}
+                        <span className={styles['reviews__stars--off']}>{'★'.repeat(5 - t.rating)}</span>
+                      </span>
+                      <p className={styles['reviews__text']}>{t.testimonial}</p>
+                      <div className={styles['reviews__author']}>
+                        {t?.pictures?.length > 0 ? (
+                            <Image src={t?.pictures?.[0]?.url} alt={'Image du client'} className={styles['reviews__avatar']} height={30} width={30} />
+                        ) : (
+                            <i className={styles['reviews__avatar']}></i>
+                        )}
+                        <div>
+                          <strong className={styles['reviews__name']}>{t.name}</strong>
+                          <span className={styles['reviews__role']}>{t.workType}</span>
+                        </div>
+                      </div>
+                    </article>
+                )}
               </div>
-            </article>
-            <article className={styles['reviews__card']}>
-              <span className={styles['reviews__stars']}>★★★★★</span>
-              <p className={styles['reviews__text']}>Il nous a posé des spots dans le salon et l'éclairage extérieur, tout est câblé proprement, avec variateur, et il nous a tout expliqué avant de commencer. Travail soigné, devis respecté, on est ravis.</p>
-              <div className={styles['reviews__author']}>
-                <i className={styles['reviews__avatar']}></i>
-                <div>
-                  <strong className={styles['reviews__name']}>J. Dubois</strong>
-                  <span className={styles['reviews__role']}>Mise aux normes tableau 200A</span>
-                </div>
+          ) : (
+              <div className={styles['reviews__empty']}>
+                <span>⭐</span>
+                <span>Aucun témoignage pour le moment.</span>
+                <span>Soyez le premier à partager votre expérience !</span>
               </div>
-            </article>
-          </div>
+          )}
           <div className={styles['reviews__add']}>
-            <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>Ajouter un témoignage</button>
+            <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>
+              Ajouter un témoignage
+            </button>
           </div>
           <TestimonialModal open={open} onClose={onClose} />
         </section>

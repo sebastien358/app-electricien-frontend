@@ -1,6 +1,6 @@
 import {create} from "zustand";
 import {persist} from "zustand/middleware";
-import {axiosTestimonialAdd} from "@/shared/services/testimonial.service";
+import {axiosTestimonialAdd, axiosTestimonialList} from "@/shared/services/testimonial.service";
 
 export interface TestimonialFormData {
     rating: number
@@ -15,15 +15,23 @@ export interface TestimonialData {
     rating: number
     name: string
     workType: string
-    picture?: File | null
+    pictures?: File | null
     testimonial: string
 }
 
 export interface TestimonialState {
     testimonials: TestimonialData[]
+    isLoading: boolean
     successMessage: string | null
     errorMessage: string | null
+    countTestimonials: number
+    pages: number
+    current: number
+    limit: number
 
+    testimonialList: () => Promise<void>
+    nextPage: () => Promise<void>
+    previousPage: () => Promise<void>
     testimonialAdd: (data: TestimonialFormData) => Promise<void>
     resetSuccess: () => void
     resetError: () => void
@@ -32,8 +40,58 @@ export interface TestimonialState {
 export const useTestimonialStore = create<TestimonialState>()(
     persist((set, get) => ({
         testimonials: [],
+        isLoading: false,
         successMessage: null,
         errorMessage: null,
+        countTestimonials: 0,
+        pages: 0,
+        current: 1,
+        limit: 3,
+
+        testimonialList: async () => {
+            try {
+                set({ isLoading: true })
+                const data = await axiosTestimonialList(get().current, get().limit)
+                set({
+                    testimonials: data.testimonials,
+                    countTestimonials: data.countTestimonials,
+                    pages: data.pages,
+                    isLoading: false
+                })
+            } catch (err: any) {
+                console.error(err)
+                set({ isLoading: false })
+                throw err
+            }
+        },
+
+        previousPage: async () => {
+            try {
+                const { current } = get()
+                if (current > 1) {
+                    const newCurrent = current - 1
+                    set({ current: newCurrent })
+                }
+                await get().testimonialList()
+            } catch (err: any) {
+                console.error(err)
+                throw err
+            }
+        },
+
+        nextPage: async () => {
+            try {
+                const { current, pages } = get()
+                if (current < pages) {
+                    const newCurrent = current + 1
+                    set({ current: newCurrent })
+                }
+                await get().testimonialList()
+            } catch (err: any) {
+                console.error(err)
+                throw err
+            }
+        },
 
         testimonialAdd: async (data: TestimonialFormData) => {
             try {

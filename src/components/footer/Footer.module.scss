@@ -248,7 +248,8 @@ $breakpoint-xs: 400px;
 
 // ---------- Responsive ----------
 @include respond(md) {
-  .cta { bottom: 220px; }
+  .cta { bottom: 220px; border-radius: 24px 24px 0 0; }
+  .cta__box { border-radius: 24px 24px 0 0; }
   .cta__photo { width: 30%; }
   .cta__watermark { font-size: 120px; }
   .footer__text, .footer__copy { font-size: 12px; }
