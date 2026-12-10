@@ -5,6 +5,7 @@ import styles from "./Header.module.scss";
 import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 import {useAuthStore} from "@/stores/auth.store";
+import {LogIn} from "lucide-react";
 
 export default function Header() {
 
@@ -32,7 +33,17 @@ export default function Header() {
                     <Link className={`${styles['header__link']} ${pathname === '/services' ? styles['header__link--active'] : ''}`}  href="/services">Services</Link>
                     <Link className={`${styles['header__link']} ${pathname === '/contact' ? styles['header__link--active'] : ''}`} href="/contact">Contact</Link>
                     {token ? (
-                        <Link className={`${styles['header__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
+
+                        <div className={styles['header-admin']}>
+                            <LogIn className={styles['logo-login']} strokeWidth={3} size={17}/>
+                            <div className={styles['header-admin__menu']}>
+                                <Link className={`${styles['header-admin__link']}`} href="#">Messages</Link>
+                                <Link className={`${styles['header-admin__link']}`} href="#">Témoignages</Link>
+                                <Link className={`${styles['header-admin__link']}`} href="#">Mon compte</Link>
+                                <Link className={`${styles['header-admin__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
+                            </div>
+                        </div>
+
                     ) : (
                         <Link className={`${styles['header__link']} ${pathname === '/login' ? styles['header__link--active'] : ''}`} href="/login">Connexion</Link>
                     )}
