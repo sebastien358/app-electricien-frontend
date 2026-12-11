@@ -2,14 +2,32 @@
 
 import styles from "./Reviews.module.scss";
 
-import Image from "next/image";
 import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
-import {useTestimonialStore} from "@/stores/testimonial.store";
+import {TestimonialData} from "@/stores/testimonial.store";
+import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
+import Image from "next/image";
 
-export default function Reviews() {
+import { Trash2, Power } from "lucide-react"
 
-    {/* Menu mobile */}
+type ReviewProps = {
+    testimonialList: () => Promise<void>,
+    previousPage: () => Promise<void>,
+    nextPage: () => Promise<void>,
+    testimonials: TestimonialData[],
+    current: number,
+    pages: number,
+    isLoading: boolean
+}
+
+export default function Reviews({ testimonialList, previousPage, nextPage, testimonials, current, pages, isLoading }: ReviewProps) {
+
+    {/* Gestion des routes */}
+
+    const pathname = usePathname()
+    const isAdmin = pathname.startsWith('/admin/testimonials')
+
+    {/* Gestion Modal */}
 
     const [open, setOpen] = useState<boolean>(false)
 
@@ -17,19 +35,29 @@ export default function Reviews() {
         setOpen(false)
     }
 
-    {/* Store testimonial */}
-
-    const { testimonialList, previousPage, nextPage, testimonials, isLoading, current, pages } = useTestimonialStore()
+    {/* Chargement des témoignages */}
 
     useEffect(() => {
         testimonialList()
-    }, [testimonialList])
+    }, [testimonialList]);
+
+    const deleteTestimonial = (id: number) => {
+        console.log(id)
+    }
+
+    const toggleTestimonial = (id: number) => {
+        console.log(id)
+    }
 
     return (
         <section className={styles['reviews']}>
             <div className={styles['reviews__head']}>
                 <h2 className={styles['title']}>
-                    La confiance des propriétaires<br />dans leurs moments les plus difficiles.
+                    {isAdmin ? (
+                        <>Gestion des témoignages<br />à valider, à activer et à afficher sur le site.</>
+                    ) : (
+                        <>La confiance des propriétaires<br />dans leurs moments les plus difficiles.</>
+                    )}
                 </h2>
                 <div className={styles['reviews__nav']}>
                     <button className={`${styles['reviews__btn']} ${current === 1 ? styles['reviews__btn--active'] : ''}`} onClick={previousPage}>&larr;</button>
@@ -44,9 +72,19 @@ export default function Reviews() {
                 <div className={styles['reviews__list']}>
                     {testimonials.map((t: any) =>
                         <article key={t.id} className={styles['reviews__card']}>
-                      <span className={styles['reviews__stars']}>{'★'.repeat(t.rating)}
-                          <span className={styles['reviews__stars--off']}>{'★'.repeat(5 - t.rating)}</span>
-                      </span>
+
+                            <div className={styles['reviews__row']}>
+                                {isAdmin && (
+                                    <div className={styles['reviews__management']}>
+                                        <Trash2 className={styles['reviews__trash']} onClick={() => deleteTestimonial(t.id)} />
+                                        <Power className={styles['reviews__power']} onClick={() => toggleTestimonial(t.id)} />
+                                    </div>
+                                )}
+                                <span className={styles['reviews__stars']}>{'★'.repeat(t.rating)}
+                                    <span className={styles['reviews__stars--off']}>{'★'.repeat(5 - t.rating)}</span>
+                                </span>
+                            </div>
+
                             <p className={styles['reviews__text']}>{t.testimonial}</p>
                             <div className={styles['reviews__author']}>
                                 {t?.pictures?.length > 0 ? (
@@ -69,12 +107,20 @@ export default function Reviews() {
                     <span>Soyez le premier à partager votre expérience !</span>
                 </div>
             )}
-            <div className={styles['reviews__add']}>
-                <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>
-                    Ajouter un témoignage
-                </button>
-            </div>
-            <TestimonialModal open={open} onClose={onClose} />
+            {!isAdmin && (
+                <>
+                    <div className={styles['reviews__add']}>
+                        <button className={styles['reviews__btn__add']} onClick={() => setOpen(true)}>
+                            Ajouter un témoignage
+                        </button>
+                    </div>
+
+                    <TestimonialModal
+                        open={open}
+                        onClose={onClose}
+                    />
+                </>
+            )}
         </section>
     )
 }

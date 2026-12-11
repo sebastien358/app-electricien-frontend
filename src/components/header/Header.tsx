@@ -28,27 +28,25 @@ export default function Header() {
                 <label className={styles['header__burger']} htmlFor="menu" aria-label="Menu">
                     <span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span><span className={styles['header__burger-line']}></span>
                 </label>
-                <nav className={styles['header__nav']}>
+                <div className={styles['header__nav']}>
                     <Link className={`${styles['header__link']} ${pathname === '/' ? styles['header__link--active'] : ''}`} href="/">Accueil</Link>
                     <Link className={`${styles['header__link']} ${pathname === '/services' ? styles['header__link--active'] : ''}`}  href="/services">Services</Link>
                     <Link className={`${styles['header__link']} ${pathname === '/contact' ? styles['header__link--active'] : ''}`} href="/contact">Contact</Link>
                     {token ? (
-
                         <div className={styles['header-admin']}>
-                            <LogIn className={styles['logo-login']} strokeWidth={3} size={17}/>
+                            <LogIn className={styles['logo-login']} strokeWidth={3} size={17} />
                             <div className={styles['header-admin__menu']}>
                                 <Link className={`${styles['header-admin__link']}`} href="#">Messages</Link>
-                                <Link className={`${styles['header-admin__link']}`} href="#">Témoignages</Link>
+                                <Link className={`${styles['header-admin__link']}`} href="/admin/testimonials">Témoignages</Link>
                                 <Link className={`${styles['header-admin__link']}`} href="#">Mon compte</Link>
                                 <Link className={`${styles['header-admin__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
                             </div>
                         </div>
-
                     ) : (
                         <Link className={`${styles['header__link']} ${pathname === '/login' ? styles['header__link--active'] : ''}`} href="/login">Connexion</Link>
                     )}
                     <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="/contact">Demander un devis</Link>
-                </nav>
+                </div>
             </header>
         </main>
     )

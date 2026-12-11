@@ -134,6 +134,40 @@ $breakpoint-xs: 400px;
     border-radius: 14px;
     background: $grey;
   }
+
+  &__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
+
+  &__management {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  &__trash,
+  &__power {
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+  }
+
+  &__trash {
+    color: #ef4444;
+  }
+
+  &__power {
+    color: #9ca3af;
+  }
+
+  &__power--active {
+    color: #22c55e;
+  }
+
   &__stars {
     font-size: 13px;
     letter-spacing: 2px;
@@ -168,8 +202,8 @@ $breakpoint-xs: 400px;
   }
 
   &__avatar {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: linear-gradient(135deg, #cbd5e1, #64748b);
   }

@@ -1,0 +1,51 @@
+$yellow: #e6a817;
+$dark: #1a1a1a;
+$ink: #111;
+$muted: #5d6470;
+$grey: #eef0f3;
+$content: 1040px;
+
+$breakpoint-macbook: 1600px;
+$breakpoint-lg: 1200px;
+$breakpoint-md: 900px;
+$breakpoint-sm: 600px;
+$breakpoint-xs: 400px;
+
+@mixin respond($bp) {
+  @if $bp == macbook {
+    @media (max-width: $breakpoint-macbook) { @content; }
+  }
+  @if $bp == lg {
+    @media (max-width: $breakpoint-lg) { @content; }
+  }
+  @if $bp == md {
+    @media (max-width: $breakpoint-md) { @content; }
+  }
+  @if $bp == sm {
+    @media (max-width: $breakpoint-sm) { @content; }
+  }
+  @if $bp == xs {
+    @media (max-width: $breakpoint-xs) { @content; }
+  }
+}
+
+@mixin wrap {
+  width: 100%;
+  max-width: $content;
+  margin: 0 auto;
+  //padding: 40px 0;
+
+  @include respond(sm) {
+    padding: 0 16px;
+  }
+}
+
+.page {
+  @include wrap;
+}
+
+
+// ---------- Responsive ----------
+@include respond(lg) {
+  .page { padding: 0 15px; }
+}

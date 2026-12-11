@@ -9,6 +9,7 @@ export interface LoginFormData {
 
 interface AuthState {
     token: string | null
+    hasHydrated: boolean
     successMessage: string | null
     errorMessage: string | null
 
@@ -17,11 +18,13 @@ interface AuthState {
     logout: () => void
     resetSuccess: () => void
     resetError: () => void
+    setHasHydrated: (state: boolean) => void
 }
 
 export const useAuthStore = create<AuthState>()(
     persist((set, get) => ({
         token: null,
+        hasHydrated: false,
         successMessage: null,
         errorMessage: null,
 
@@ -61,12 +64,18 @@ export const useAuthStore = create<AuthState>()(
 
         resetSuccess: () => set({ successMessage: null }),
 
-        resetError: () => set({ errorMessage: null })
+        resetError: () => set({ errorMessage: null }),
+
+        setHasHydrated: (state) => set({ hasHydrated: state })
 
     }), {
         name: 'auth-state',
-        partialize: (state) => ({
-            token: state.token
-        })
+        partialize: (state) => ({ token: state.token }),
+        onRehydrateStorage: () => (rehydratedState, error) => {
+            if (error) {
+                console.error('Error de la réhydration admin', error)
+            }
+            rehydratedState?.setHasHydrated(true)
+        }
     })
 )

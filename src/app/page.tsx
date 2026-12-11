@@ -12,6 +12,8 @@ import ImgFeature from '@/assets/images/img-feature.jpeg'
 import Image from "next/image";
 import Link from "next/link";
 import Reviews from "@/components/reviews/Reviews";
+import {useTestimonialStore} from "@/stores/testimonial.store";
+import {useEffect} from "react";
 
 export default function Page() {
 
@@ -22,6 +24,14 @@ export default function Page() {
     {id: 2, title: 'Rénovation électrique complète', text: 'Rénovation complète ou partielle pour les maisons anciennes encore en câblage ancien ou en aluminium.', image: ImgRenovElec, alt: 'Rénovation électrique'},
     {id: 3, title: 'Éclairage design &amp; installation', text: 'Spots encastrés, circuits avec variateur et éclairage extérieur, câblés et finis proprement.', image: ImgLightFixture, alt: 'Tableau électrique nouvelle norme'}
   ]
+
+  {/* Store Testimonials */}
+
+  const { testimonialList, previousPage, nextPage, testimonials, current, pages, isLoading } = useTestimonialStore()
+
+  useEffect(() => {
+    testimonialList()
+  }, [testimonialList]);
 
   return (
       <main className={styles['page']}>
@@ -136,7 +146,15 @@ export default function Page() {
           </div>
         </section>
         {/* REVIEWS */}
-        <Reviews />
+        <Reviews
+            testimonialList={testimonialList}
+            previousPage={previousPage}
+            nextPage={nextPage}
+            testimonials={testimonials}
+            isLoading={isLoading}
+            current={current}
+            pages={pages}
+        />
       </main>
   );
 }
