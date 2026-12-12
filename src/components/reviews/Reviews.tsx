@@ -8,12 +8,13 @@ import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
 import Image from "next/image";
 
-import { Trash2, Power } from "lucide-react"
+import {Trash2, Power, Eye, EyeOff} from "lucide-react"
 
 type ReviewProps = {
     testimonialList: () => Promise<void>
     previousPage: () => Promise<void>
     nextPage: () => Promise<void>
+    testimonialIsRead?: (id: number) => Promise<void>
     toggleTestimonial?: (id: number) => Promise<void>
     testimonials: TestimonialData[]
     current: number
@@ -21,7 +22,7 @@ type ReviewProps = {
     isLoading: boolean
 }
 
-export default function Reviews({ testimonialList, previousPage, nextPage, toggleTestimonial, testimonials, current, pages, isLoading }: ReviewProps) {
+export default function Reviews({ testimonialList, previousPage, nextPage, testimonialIsRead, toggleTestimonial, testimonials, current, pages, isLoading }: ReviewProps) {
     {/* Gestion des routes */}
 
     const pathname = usePathname()
@@ -41,18 +42,36 @@ export default function Reviews({ testimonialList, previousPage, nextPage, toggl
         testimonialList()
     }, [testimonialList])
 
-    {/* Delete */}
-
-    const deleteTestimonial = (id: number) => {
-        console.log(id)
-    }
-
-    {/* Toggle */}
+    {/* Toggle visibility */}
 
     const toggle = async (id: number) => {
         if (!toggleTestimonial) return
         try {
           await toggleTestimonial(id)
+        } catch (err: any) {
+            console.error(err)
+            throw err
+        }
+    }
+
+    {/* Is Read */}
+
+    const isRead = async (id: number) => {
+        if (!testimonialIsRead) return
+        try {
+            await testimonialIsRead(id)
+            console.log(id)
+        } catch (err: any) {
+            console.error(err)
+            throw err
+        }
+    }
+
+    {/* Delete */}
+
+    const deleteReview = (id: number) => {
+        try {
+            console.log(id)
         } catch (err: any) {
             console.error(err)
             throw err
@@ -86,7 +105,7 @@ export default function Reviews({ testimonialList, previousPage, nextPage, toggl
                             <div className={styles['reviews__row']}>
                                 {isAdmin && (
                                     <div className={styles['reviews__management']}>
-                                        <Trash2 className={styles['reviews__trash']} onClick={() => deleteTestimonial(t.id)} />
+                                        <Trash2 className={styles['reviews__trash']} onClick={() => deleteReview(t.id)} />
                                         <Power className={t.isPublished ? styles['reviews__power--active'] : styles['reviews__power']} onClick={() => toggle(t.id)} />
                                     </div>
                                 )}
@@ -96,6 +115,15 @@ export default function Reviews({ testimonialList, previousPage, nextPage, toggl
                             </div>
 
                             <p className={styles['reviews__text']}>{t.testimonial}</p>
+
+                            <div className={styles['reviews__isRead']}>
+                                {t.isRead ? (
+                                    <Eye className={styles['reviews__isRead__eye--active']} />
+                                ) : (
+                                    <EyeOff className={styles['reviews__isRead__eye']} onClick={() => isRead(t.id)} />
+                                )}
+                            </div>
+
                             <div className={styles['reviews__author']}>
                                 {t?.pictures?.length > 0 ? (
                                     <Image src={t?.pictures?.[0]?.url} alt={'Image du client'} className={styles['reviews__avatar']} height={30} width={30} />

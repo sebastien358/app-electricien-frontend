@@ -1,7 +1,11 @@
 import {create} from "zustand";
 import {persist} from "zustand/middleware";
 import {axiosTestimonialAdd} from "@/shared/services/testimonial.service";
-import {axiosTestimonialAdminList, axiosTestimonialToggle} from "@/shared/services/admin/testimonialAdmin.service";
+import {
+    axiosTestimonialAdminList,
+    axiosTestimonialIsRead,
+    axiosTestimonialToggle
+} from "@/shared/services/admin/testimonialAdmin.service";
 
 export interface TestimonialFormData {
     rating: number
@@ -36,6 +40,7 @@ export interface TestimonialState {
     testimonialList: () => Promise<void>
     previousPage: () => Promise<void>
     nextPage: () => Promise<void>
+    testimonialIsRead: (id: number) => Promise<void>
     toggleTestimonial: (id: number) => Promise<void>
     testimonialAdd: (data: TestimonialFormData) => Promise<void>
     resetSuccess: () => void
@@ -94,6 +99,19 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
                     set({ current: newCurrent })
                 }
                 await get().testimonialList()
+            } catch (err: any) {
+                console.error(err)
+                throw err
+            }
+        },
+
+        testimonialIsRead: async (id: number) => {
+            try {
+                const data = await axiosTestimonialIsRead(id)
+                set((state) => ({
+                    testimonials: state.testimonials.map((t: any) =>
+                        t.id === id ? {...t, isRead: data.isRead} : t)
+                }))
             } catch (err: any) {
                 console.error(err)
                 throw err

@@ -7,7 +7,7 @@ import Reviews from "@/components/reviews/Reviews";
 
 export default function TestimonialList() {
 
-    const { testimonialList, previousPage, nextPage, toggleTestimonial, testimonials, current, pages, isLoading } = useTestimonialAdminStore()
+    const { testimonialList, previousPage, nextPage, testimonialIsRead, toggleTestimonial, testimonials, current, pages, isLoading } = useTestimonialAdminStore()
 
     return (
         <main className={styles['page']}>
@@ -15,6 +15,7 @@ export default function TestimonialList() {
                 testimonialList={testimonialList}
                 previousPage={previousPage}
                 nextPage={nextPage}
+                testimonialIsRead={testimonialIsRead}
                 toggleTestimonial={toggleTestimonial}
                 testimonials={testimonials}
                 isLoading={isLoading}

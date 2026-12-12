@@ -4,6 +4,8 @@ $ink: #111;
 $muted: #5d6470;
 $cream: #f8f5ef;
 $grey: #eef0f3;
+$eye: #9ca3af;
+$eye-active: #2563eb;
 $content: 1040px;
 
 $breakpoint-macbook: 1600px;
@@ -178,6 +180,25 @@ $breakpoint-xs: 400px;
     letter-spacing: 2px;
     color: $yellow;
     opacity: 0.4;
+  }
+
+  &__isRead__eye {
+    cursor: pointer;
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    width: 16px;
+    height: 16px;
+    color: $eye;
+  }
+
+  &__isRead__eye--active {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    width: 1.05rem;
+    height: 1.05rem;
+    color: $eye-active;
   }
 
   &__text {

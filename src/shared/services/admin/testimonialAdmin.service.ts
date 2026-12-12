@@ -17,6 +17,19 @@ export async function axiosTestimonialAdminList(current: number, limit: number) 
     }
 }
 
+export async function axiosTestimonialIsRead(id: number) {
+    try {
+        const response = await axios.patch(`${BASE_URL}/api/admin/testimonials/${id}/is-read`)
+        if (response.status >= 200 && response.status < 300) {
+            return response.data
+        }
+        throw new Error(`Erreur de la gestion de visibilité d'un témoignage : ${response.status}`)
+    } catch (err: any) {
+        console.error(err)
+        throw err
+    }
+}
+
 export async function axiosTestimonialToggle(id: number) {
     try {
         const response = await axios.patch(`${BASE_URL}/api/admin/testimonials/${id}/toggle`)
