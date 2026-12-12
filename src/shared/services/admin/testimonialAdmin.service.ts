@@ -42,3 +42,16 @@ export async function axiosTestimonialToggle(id: number) {
         throw err
     }
 }
+
+export async function axiosTestimonialDelete(id: number) {
+    try {
+        const response = await axios.delete(`${BASE_URL}/api/admin/testimonials/${id}/delete`)
+        if (response.status === 200 || response.status === 204) {
+            return response.data
+        }
+        throw new Error(`Erreur de la suppression d'un témoignage : ${response.status}`)
+    } catch (err: any) {
+        console.error(err)
+        throw err
+    }
+}

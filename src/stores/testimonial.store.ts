@@ -106,9 +106,8 @@ export const useTestimonialStore = create<TestimonialState>()(
                     formData.append('picture', data.picture)
                 }
 
-                const newTestimonial = await axiosTestimonialAdd(formData)
+                await axiosTestimonialAdd(formData)
                 set({
-                    testimonials: [...get().testimonials, newTestimonial],
                     errorMessage: null,
                     successMessage: 'Merci, votre témoignage a bien été envoyé'
                 })

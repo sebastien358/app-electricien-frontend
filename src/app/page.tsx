@@ -148,7 +148,6 @@ export default function Page() {
         {/* REVIEWS */}
         <div className={styles['reviews']}>
           <Reviews
-              testimonialList={testimonialList}
               previousPage={previousPage}
               nextPage={nextPage}
               testimonials={testimonials}

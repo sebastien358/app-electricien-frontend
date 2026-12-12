@@ -2,7 +2,7 @@ import {create} from "zustand";
 import {persist} from "zustand/middleware";
 import {axiosTestimonialAdd} from "@/shared/services/testimonial.service";
 import {
-    axiosTestimonialAdminList,
+    axiosTestimonialAdminList, axiosTestimonialDelete,
     axiosTestimonialIsRead,
     axiosTestimonialToggle
 } from "@/shared/services/admin/testimonialAdmin.service";
@@ -43,6 +43,7 @@ export interface TestimonialState {
     testimonialIsRead: (id: number) => Promise<void>
     toggleTestimonial: (id: number) => Promise<void>
     testimonialAdd: (data: TestimonialFormData) => Promise<void>
+    testimonialDelete: (id: number) => Promise<void>
     resetSuccess: () => void
     resetError: () => void
 }
@@ -62,11 +63,15 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
         testimonialList: async () => {
             try {
                 set({ isLoading: true })
-                const data = await axiosTestimonialAdminList(get().current, get().limit)
+                let data = await axiosTestimonialAdminList(get().current, get().limit)
+                if (get().current > data.pages && data.pages > 0) {
+                    set({ current: data.pages })
+                    data = await axiosTestimonialAdminList(get().current, get().limit)
+                }
                 set({
                     testimonials: data.testimonials,
                     countTestimonials: data.countTestimonials,
-                    countNotSeen: data.countTestimonials,
+                    countNotSeen: data.countNotSeen,
                     pages: data.pages,
                     isLoading: false
                 })
@@ -112,6 +117,7 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
                     testimonials: state.testimonials.map((t: any) =>
                         t.id === id ? {...t, isRead: data.isRead} : t)
                 }))
+                await get().testimonialList()
             } catch (err: any) {
                 console.error(err)
                 throw err
@@ -156,6 +162,18 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
                     errorMessage: 'Erreur lors de l\'envoi de votre témoignage',
                     successMessage: null
                 })
+                throw err
+            }
+        },
+
+        testimonialDelete: async (id: number) => {
+            try {
+                await axiosTestimonialDelete(id)
+                set((state) => ({
+                    testimonials: state.testimonials.filter((t) => t.id !== id)
+                }))
+            } catch (err: any) {
+                console.error(err)
                 throw err
             }
         },

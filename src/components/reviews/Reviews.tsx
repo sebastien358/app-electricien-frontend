@@ -5,24 +5,24 @@ import styles from "./Reviews.module.scss";
 import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
 import {TestimonialData} from "@/stores/testimonial.store";
 import {usePathname} from "next/navigation";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import Image from "next/image";
 
 import {Trash2, Power, Eye, EyeOff} from "lucide-react"
 
 type ReviewProps = {
-    testimonialList: () => Promise<void>
     previousPage: () => Promise<void>
     nextPage: () => Promise<void>
     testimonialIsRead?: (id: number) => Promise<void>
     toggleTestimonial?: (id: number) => Promise<void>
+    testimonialDelete?: (id: number) => Promise<void>
     testimonials: TestimonialData[]
     current: number
     pages: number
     isLoading: boolean
 }
 
-export default function Reviews({ testimonialList, previousPage, nextPage, testimonialIsRead, toggleTestimonial, testimonials, current, pages, isLoading }: ReviewProps) {
+export default function Reviews({ previousPage, nextPage, testimonialIsRead, toggleTestimonial, testimonialDelete, testimonials, current, pages, isLoading }: ReviewProps) {
     {/* Gestion des routes */}
 
     const pathname = usePathname()
@@ -35,12 +35,6 @@ export default function Reviews({ testimonialList, previousPage, nextPage, testi
     const onClose = () => {
         setOpen(false)
     }
-
-    {/* Chargement des témoignages */}
-
-    useEffect(() => {
-        testimonialList()
-    }, [testimonialList])
 
     {/* Toggle visibility */}
 
@@ -69,9 +63,10 @@ export default function Reviews({ testimonialList, previousPage, nextPage, testi
 
     {/* Delete */}
 
-    const deleteReview = (id: number) => {
+    const deleteReview = async (id: number) => {
+        if (!testimonialDelete) return
         try {
-            console.log(id)
+            await testimonialDelete(id)
         } catch (err: any) {
             console.error(err)
             throw err
@@ -88,10 +83,12 @@ export default function Reviews({ testimonialList, previousPage, nextPage, testi
                         <>La confiance des propriétaires<br />dans leurs moments les plus difficiles.</>
                     )}
                 </h2>
+
                 <div className={styles['reviews__nav']}>
-                    <button className={`${styles['reviews__btn']} ${current === 1 ? styles['reviews__btn--active'] : ''}`} onClick={previousPage}>&larr;</button>
-                    <button className={`${styles['reviews__btn']} ${current === pages ? styles['reviews__btn--active'] : ''}`} disabled={current === pages} onClick={nextPage}>&rarr;</button>
+                    <button className={`${current === 1 ? styles['reviews__btn'] : styles['reviews__btn--active']}`} disabled={current === 1} onClick={previousPage}>&larr;</button>
+                    <button className={`${current === pages ? styles['reviews__btn'] : styles['reviews__btn--active']}`} disabled={current === pages} onClick={nextPage}>&rarr;</button>
                 </div>
+
             </div>
             {isLoading ? (
                 <div className={styles['reviews-loader']}>
@@ -102,7 +99,7 @@ export default function Reviews({ testimonialList, previousPage, nextPage, testi
                     {testimonials.map((t: any) =>
                         <article key={t.id} className={styles['reviews__card']}>
 
-                            <div className={styles['reviews__row']}>
+                            <div className={isAdmin ? styles['reviews__row'] : ''}>
                                 {isAdmin && (
                                     <div className={styles['reviews__management']}>
                                         <Trash2 className={styles['reviews__trash']} onClick={() => deleteReview(t.id)} />
@@ -116,13 +113,15 @@ export default function Reviews({ testimonialList, previousPage, nextPage, testi
 
                             <p className={styles['reviews__text']}>{t.testimonial}</p>
 
-                            <div className={styles['reviews__isRead']}>
-                                {t.isRead ? (
-                                    <Eye className={styles['reviews__isRead__eye--active']} />
-                                ) : (
-                                    <EyeOff className={styles['reviews__isRead__eye']} onClick={() => isRead(t.id)} />
-                                )}
-                            </div>
+                            {isAdmin && (
+                                <div className={styles['reviews__isRead']}>
+                                    {t.isRead ? (
+                                        <Eye className={styles['reviews__isRead__eye--active']} />
+                                    ) : (
+                                        <EyeOff className={styles['reviews__isRead__eye']} onClick={() => isRead(t.id)} />
+                                    )}
+                                </div>
+                            )}
 
                             <div className={styles['reviews__author']}>
                                 {t?.pictures?.length > 0 ? (
