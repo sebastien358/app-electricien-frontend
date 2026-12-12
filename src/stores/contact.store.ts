@@ -1,5 +1,4 @@
 import {create} from "zustand";
-import {persist} from "zustand/middleware";
 import {axiosContactAdd} from "@/shared/services/contact.service";
 
 export interface ContactFormData {

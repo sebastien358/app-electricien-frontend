@@ -7,6 +7,7 @@ import {usePathname, useRouter} from "next/navigation";
 import {useAuthStore} from "@/stores/auth.store";
 import {LogIn} from "lucide-react";
 import {useTestimonialAdminStore} from "@/stores/admin/testimonialAdmin.store";
+import {useContactAdminStore} from "@/stores/admin/contactAdmin.store";
 
 export default function Header() {
 
@@ -24,9 +25,13 @@ export default function Header() {
         router.push('/')
     }
 
-    {/* Store Testimonial Admin : Affichage nbr témoignage non vu */}
+    {/* Store Testimonial Admin : Affichage du nbr témoignage non vu */}
 
     const { countNotSeen } = useTestimonialAdminStore()
+
+    {/* Store Contact Admin : Affichagedu du nbr message non vu */}
+
+    const { countNotSeenMsg } = useContactAdminStore()
 
     return (
         <main className={styles['page']}>
@@ -44,7 +49,14 @@ export default function Header() {
                         <div className={styles['header-admin']}>
                             <LogIn className={styles['logo-login']} strokeWidth={3} size={17} />
                             <div className={styles['header-admin__menu']}>
-                                <Link className={`${styles['header-admin__link']}`} href="#">Messages</Link>
+                                <Link className={`${styles['header-admin__link']}`} href="/admin/contacts">
+                                    <span>Messages</span>
+                                    {countNotSeenMsg > 0 && (
+                                        <span className={styles['header-admin__badge']}>
+                                          {countNotSeenMsg}
+                                        </span>
+                                    )}
+                                </Link>
                                 <Link className={`${styles['header-admin__link']}`} href="/admin/testimonials">
                                     <span>Témoignages</span>
                                     {countNotSeen > 0 && (

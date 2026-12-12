@@ -170,8 +170,14 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
             try {
                 await axiosTestimonialDelete(id)
                 set((state) => ({
-                    testimonials: state.testimonials.filter((t) => t.id !== id)
+                    testimonials: state.testimonials.filter((t) => t.id !== id),
+                    countTestimonials: state.countTestimonials - 1
                 }))
+
+                if (get().testimonials.length === 0 && get().current > 1) {
+                    set({ current: get().current - 1 })
+                    await get().testimonialList()
+                }
             } catch (err: any) {
                 console.error(err)
                 throw err
