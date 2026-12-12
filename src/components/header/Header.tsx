@@ -6,19 +6,27 @@ import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 import {useAuthStore} from "@/stores/auth.store";
 import {LogIn} from "lucide-react";
+import {useTestimonialAdminStore} from "@/stores/admin/testimonialAdmin.store";
 
 export default function Header() {
 
+    const pathname = usePathname()
+    const router = useRouter()
+
+    {/* Store Auth */}
+
     const { logout, token } = useAuthStore()
 
-    const pathname = usePathname()
-
-    const router = useRouter()
+    {/* Disconnected */}
 
     const handleLogout = () => {
         logout()
         router.push('/')
     }
+
+    {/* Store Testimonial Admin : Affichage nbr témoignage non vu */}
+
+    const { countNotSeen } = useTestimonialAdminStore()
 
     return (
         <main className={styles['page']}>
@@ -37,7 +45,14 @@ export default function Header() {
                             <LogIn className={styles['logo-login']} strokeWidth={3} size={17} />
                             <div className={styles['header-admin__menu']}>
                                 <Link className={`${styles['header-admin__link']}`} href="#">Messages</Link>
-                                <Link className={`${styles['header-admin__link']}`} href="/admin/testimonials">Témoignages</Link>
+                                <Link className={`${styles['header-admin__link']}`} href="/admin/testimonials">
+                                    <span>Témoignages</span>
+                                    {countNotSeen > 0 && (
+                                        <span className={styles['header-admin__badge']}>
+                                          {countNotSeen}
+                                        </span>
+                                    )}
+                                </Link>
                                 <Link className={`${styles['header-admin__link']}`} href="#">Mon compte</Link>
                                 <Link className={`${styles['header-admin__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
                             </div>

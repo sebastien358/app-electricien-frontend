@@ -568,6 +568,11 @@ $breakpoint-xs: 400px;
   }
 }
 
+// ---------- Reviews ----------
+.reviews {
+  padding-top: 80px;
+}
+
 // ---------- Responsive ----------
 
 @include respond(macbook) { .hero { padding-top: 15px; } }
@@ -611,6 +616,8 @@ $breakpoint-xs: 400px;
   .features__intro { max-width: none; font-size: 13px; }
   .features__text { font-size: 12px; }
   .features__title { font-size: 15px; }
+
+  .reviews { padding-top: 60px; }
 }
 
 @include respond(sm) {

@@ -33,7 +33,7 @@ $breakpoint-xs: 400px;
   width: 100%;
   max-width: $content;
   margin: 0 auto;
-  //padding: 40px 0;
+  padding: 4rem 0;
 
   @include respond(sm) {
     padding: 0 16px;
@@ -44,8 +44,19 @@ $breakpoint-xs: 400px;
   @include wrap;
 }
 
-
 // ---------- Responsive ----------
 @include respond(lg) {
-  .page { padding: 0 15px; }
+  .page { padding: 4rem 15px; }
+}
+
+@include respond(md) {
+  .page { padding: 3rem 15px 26rem 15px; }
+}
+
+@include respond(sm) {
+  .page { padding: 3rem 15px 20rem 15px; }
+}
+
+@include respond(xs) {
+  .page { padding: 3rem 15px 26rem 15px; }
 }

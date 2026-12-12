@@ -68,11 +68,8 @@ $breakpoint-xs: 400px;
   }
 }
 
-
 // ---------- Reviews.tsx ----------
 .reviews {
-  padding-top: 80px;
-
   &__head {
     display: flex;
     align-items: center;
@@ -166,6 +163,8 @@ $breakpoint-xs: 400px;
 
   &__power--active {
     color: #22c55e;
+    width: 17px;
+    height: 17px;
   }
 
   &__stars {
@@ -239,7 +238,6 @@ $breakpoint-xs: 400px;
 // ---------- Responsive ----------
 
 @include respond(md) {
-  .reviews { padding-top: 60px; }
   .reviews__list { grid-template-columns: 1fr; gap: 44px; margin-top: 36px; }
   .reviews__text { font-size: 14px; }
   .reviews__name { font-size: 12px; }

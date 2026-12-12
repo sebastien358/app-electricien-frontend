@@ -11,17 +11,17 @@ import Image from "next/image";
 import { Trash2, Power } from "lucide-react"
 
 type ReviewProps = {
-    testimonialList: () => Promise<void>,
-    previousPage: () => Promise<void>,
-    nextPage: () => Promise<void>,
-    testimonials: TestimonialData[],
-    current: number,
-    pages: number,
+    testimonialList: () => Promise<void>
+    previousPage: () => Promise<void>
+    nextPage: () => Promise<void>
+    toggleTestimonial?: (id: number) => Promise<void>
+    testimonials: TestimonialData[]
+    current: number
+    pages: number
     isLoading: boolean
 }
 
-export default function Reviews({ testimonialList, previousPage, nextPage, testimonials, current, pages, isLoading }: ReviewProps) {
-
+export default function Reviews({ testimonialList, previousPage, nextPage, toggleTestimonial, testimonials, current, pages, isLoading }: ReviewProps) {
     {/* Gestion des routes */}
 
     const pathname = usePathname()
@@ -39,14 +39,24 @@ export default function Reviews({ testimonialList, previousPage, nextPage, testi
 
     useEffect(() => {
         testimonialList()
-    }, [testimonialList]);
+    }, [testimonialList])
+
+    {/* Delete */}
 
     const deleteTestimonial = (id: number) => {
         console.log(id)
     }
 
-    const toggleTestimonial = (id: number) => {
-        console.log(id)
+    {/* Toggle */}
+
+    const toggle = async (id: number) => {
+        if (!toggleTestimonial) return
+        try {
+          await toggleTestimonial(id)
+        } catch (err: any) {
+            console.error(err)
+            throw err
+        }
     }
 
     return (
@@ -77,7 +87,7 @@ export default function Reviews({ testimonialList, previousPage, nextPage, testi
                                 {isAdmin && (
                                     <div className={styles['reviews__management']}>
                                         <Trash2 className={styles['reviews__trash']} onClick={() => deleteTestimonial(t.id)} />
-                                        <Power className={styles['reviews__power']} onClick={() => toggleTestimonial(t.id)} />
+                                        <Power className={t.isPublished ? styles['reviews__power--active'] : styles['reviews__power']} onClick={() => toggle(t.id)} />
                                     </div>
                                 )}
                                 <span className={styles['reviews__stars']}>{'★'.repeat(t.rating)}

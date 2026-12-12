@@ -7,6 +7,7 @@ $grey: #eef0f3;
 $electric: #00BFFF;
 $logout: #e53935;
 $logout-hover: #ff5252;
+$countNotif: #ef4444;
 $content: 1040px;
 
 $breakpoint-macbook: 1600px;
@@ -248,7 +249,7 @@ $breakpoint-xs: 400px;
     font-size: 0.70rem;
     background: none;
     border: none;
-    border-top: 1px solid #eee; // séparation pour Déconnexion
+    border-top: 1px solid #eee;
     margin-top: 6px;
     padding: 10px;
     border-radius: 10px;
@@ -261,6 +262,20 @@ $breakpoint-xs: 400px;
       background: #fef2f2;
       text-shadow: none;
     }
+  }
+
+  &__badge {
+    background: $countNotif;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
   }
 
   &:hover &__menu {

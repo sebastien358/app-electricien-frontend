@@ -146,15 +146,17 @@ export default function Page() {
           </div>
         </section>
         {/* REVIEWS */}
-        <Reviews
-            testimonialList={testimonialList}
-            previousPage={previousPage}
-            nextPage={nextPage}
-            testimonials={testimonials}
-            isLoading={isLoading}
-            current={current}
-            pages={pages}
-        />
+        <div className={styles['reviews']}>
+          <Reviews
+              testimonialList={testimonialList}
+              previousPage={previousPage}
+              nextPage={nextPage}
+              testimonials={testimonials}
+              isLoading={isLoading}
+              current={current}
+              pages={pages}
+          />
+        </div>
       </main>
   );
 }

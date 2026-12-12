@@ -1,6 +1,7 @@
 import {create} from "zustand";
 import {persist} from "zustand/middleware";
-import {axiosTestimonialAdd, axiosTestimonialList} from "@/shared/services/testimonial.service";
+import {axiosTestimonialAdd} from "@/shared/services/testimonial.service";
+import {axiosTestimonialAdminList, axiosTestimonialToggle} from "@/shared/services/admin/testimonialAdmin.service";
 
 export interface TestimonialFormData {
     rating: number
@@ -17,6 +18,8 @@ export interface TestimonialData {
     workType: string
     pictures?: File | null
     testimonial: string
+    isRead: boolean
+    isPublished: boolean
 }
 
 export interface TestimonialState {
@@ -25,13 +28,15 @@ export interface TestimonialState {
     successMessage: string | null
     errorMessage: string | null
     countTestimonials: number
+    countNotSeen: number
     pages: number
     current: number
     limit: number
 
     testimonialList: () => Promise<void>
-    nextPage: () => Promise<void>
     previousPage: () => Promise<void>
+    nextPage: () => Promise<void>
+    toggleTestimonial: (id: number) => Promise<void>
     testimonialAdd: (data: TestimonialFormData) => Promise<void>
     resetSuccess: () => void
     resetError: () => void
@@ -44,6 +49,7 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
         successMessage: null,
         errorMessage: null,
         countTestimonials: 0,
+        countNotSeen: 0,
         pages: 0,
         current: 1,
         limit: 3,
@@ -51,10 +57,11 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
         testimonialList: async () => {
             try {
                 set({ isLoading: true })
-                const data = await axiosTestimonialList(get().current, get().limit)
+                const data = await axiosTestimonialAdminList(get().current, get().limit)
                 set({
                     testimonials: data.testimonials,
                     countTestimonials: data.countTestimonials,
+                    countNotSeen: data.countTestimonials,
                     pages: data.pages,
                     isLoading: false
                 })
@@ -87,6 +94,19 @@ export const useTestimonialAdminStore = create<TestimonialState>()(
                     set({ current: newCurrent })
                 }
                 await get().testimonialList()
+            } catch (err: any) {
+                console.error(err)
+                throw err
+            }
+        },
+
+        toggleTestimonial: async (id: number) => {
+            try {
+                const data = await axiosTestimonialToggle(id)
+                set((state) => ({
+                    testimonials: state.testimonials.map((t: any) =>
+                        t.id === id ? {...t, isPublished: data.isPublished} : t)
+                }))
             } catch (err: any) {
                 console.error(err)
                 throw err
