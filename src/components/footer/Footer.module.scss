@@ -239,7 +239,18 @@ $breakpoint-xs: 400px;
     font-size: 10px;
     color: #fff;
     text-decoration: none;
+
   }
+
+  &__legal {
+    font-size: 9px;
+    opacity: 0.6;
+    transition: all 150ms ease;
+  }
+  &__legal:hover {
+    text-decoration: underline;
+  }
+
   &__copy {
     font-size: 9px;
     opacity: 0.6;

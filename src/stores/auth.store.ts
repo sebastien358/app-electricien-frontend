@@ -1,6 +1,21 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import {axiosAuthLogin, axiosUserExisting} from "@/shared/services/authservice";
+import {
+    axiosAuthLogin,
+    axiosAuthResetForgot,
+    axiosAuthResetPassword,
+    axiosUserExisting
+} from "@/shared/services/authservice";
+
+export interface ResetFormData {
+    password: string
+    confirm?: string | null
+}
+
+export interface ForgotFormData {
+    email: string
+    password: string
+}
 
 export interface LoginFormData {
     email: string
@@ -15,6 +30,8 @@ interface AuthState {
 
     userExisting: (data: LoginFormData) => Promise<void>
     login: (data: LoginFormData) => Promise<void>
+    resetForgot: (data: ForgotFormData) => Promise<void>
+    resetPassword: (data: ResetFormData, token: string) => Promise<void>
     logout: () => void
     resetSuccess: () => void
     resetError: () => void
@@ -56,6 +73,36 @@ export const useAuthStore = create<AuthState>()(
                     errorMessage: 'Erreur de connexion',
                     successMessage: null
                 })
+                throw err
+            }
+        },
+
+        resetForgot: async (data: ForgotFormData) => {
+            try {
+                await axiosAuthResetForgot(data)
+            } catch (err: any) {
+                const apiError = err.response.data
+                if (apiError.type === 'NO_EXISTING') {
+                    set({ errorMessage: apiError.message, successMessage: null })
+                } else {
+                    set({ errorMessage: 'Une erreur est survenue', successMessage: null })
+                }
+                throw err
+            }
+        },
+
+        resetPassword: async (data: ResetFormData, token: string) => {
+            try {
+                const newData = { password: data.password }
+                await axiosAuthResetPassword(newData, token)
+                set({ successMessage: 'Le mot de passe a été modifié', errorMessage: null })
+            } catch (err: any) {
+                const apiError = err.response.data
+                if (apiError.type === 'ERROR_RESET_PASSWORD') {
+                    set({ errorMessage: apiError.message, successMessage: null })
+                } else {
+                    set({ errorMessage: 'Une erreur est survenue', successMessage: null })
+                }
                 throw err
             }
         },

@@ -1,5 +1,5 @@
 import axios from "axios";
-import {LoginFormData, useAuthStore} from "@/stores/auth.store";
+import {ForgotFormData, LoginFormData, ResetFormData, useAuthStore} from "@/stores/auth.store";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL as string
 
@@ -50,6 +50,32 @@ export async function axiosAuthLogin(data: LoginFormData) {
             return response.data
         }
         throw new Error(`Erreur de l'authentification : ${response.status}`)
+    } catch (err: any) {
+        console.error(err)
+        throw err
+    }
+}
+
+export async function axiosAuthResetForgot(data: ForgotFormData) {
+    try {
+        const response = await axios.post(`${BASE_URL}/api/user/reset-forgot`, data)
+        if (response.status >= 200 && response.status < 300) {
+            return response.data
+        }
+        throw new Error(`Erreur de l'envoi de l'email de réinitialisation : ${response.status}`)
+    } catch (err: any) {
+        console.error(err)
+        throw err
+    }
+}
+
+export async function axiosAuthResetPassword(newData: ResetFormData, token: string) {
+    try {
+        const response = await axios.post(`${BASE_URL}/api/user/reset-password/${token}`, newData)
+        if (response.status >= 200 && response.status < 300) {
+            return response.data
+        }
+        throw new Error(`Erreur de la modfication d'un mot de passe : ${response.status}`)
     } catch (err: any) {
         console.error(err)
         throw err

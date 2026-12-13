@@ -96,7 +96,7 @@ $breakpoint-xs: 400px;
       cursor: pointer;
       width: 42px;
       height: 42px;
-      border-color: $ink;
+      border: 1px solid $ink;
       background: $ink;
       border-radius: 50%;
       color: #fff;

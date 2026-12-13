@@ -108,7 +108,7 @@ export default function Login() {
                                     <input className={styles['login__check']} id="remember" name="remember" type="checkbox" />
                                     <span className={styles['login__remember-text']}>Se souvenir de moi</span>
                                 </label>
-                                <Link className={styles['login__link']} href="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
+                                <Link className={styles['login__link']} href="/reset-password">Mot de passe oublié ?</Link>
                             </div>
 
                             <button className={styles['login__submit']} type="submit" disabled={isSubmitted}>

@@ -49,6 +49,9 @@ export default function Footer() {
                         <Link className={styles['footer__social']} href="#">X</Link>
                         <Link className={styles['footer__social']} href="#">◎</Link>
                     </div>
+                    <Link href="/legals-notices" className={styles['footer__legal']}>
+                        Mentions légales
+                    </Link>
                     <span className={styles['footer__copy']}>© FabElec. Tous droits réservés.</span>
                 </div>
             </footer>
