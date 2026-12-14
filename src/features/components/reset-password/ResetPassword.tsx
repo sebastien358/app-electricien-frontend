@@ -81,6 +81,7 @@ export default function ResetPassword() {
 
     const onSubmitReset = async (data: ResetFormData) => {
         try {
+            if (!token) return
             await resetPassword(data, token)
             handleSuccessReset()
         } catch (err: any) {

@@ -209,6 +209,8 @@ $breakpoint-xs: 400px;
     height: 100%;
     object-fit: cover;
   }
+
+
   &__badge {
     position: absolute;
     left: 22px;
@@ -216,11 +218,13 @@ $breakpoint-xs: 400px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 18px 24px 14px;
+    padding: 18px 24px 14px 24px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(12px);
   }
+
+
 
   &__content {
     position: absolute;
@@ -279,29 +283,54 @@ $breakpoint-xs: 400px;
     letter-spacing: 0.5px;
   }
 
+
+
+
+
+
   &__badge-title {
-    font-size: 32px;
+    font-size: 25px;
     font-weight: 500;
     letter-spacing: -0.02em;
   }
+
+
   &__badge-label {
     font-size: 11px;
   }
+
   &__avatars {
     display: flex;
+    align-items: center;
+
+    > div {
+      margin-left: -8px;
+      &:first-child {
+        margin-left: 0;
+      }
+    }
   }
+
+
+
+
+
   &__avatar {
-    width: 34px;
-    height: 34px;
-    margin-left: -8px;
+    object-fit: cover;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
     border: 2px solid #fff;
     border-radius: 50%;
     background: linear-gradient(135deg, #d9a679, #6b4a33);
-
-    &:first-child {
-      margin-left: 0;
-    }
+    display: block;
+    flex-shrink: 0;
+    box-sizing: border-box;
   }
+
+
+
   &__tags {
     position: absolute;
     top: 20px;
@@ -581,6 +610,7 @@ $breakpoint-xs: 400px;
 
 @include respond(md) {
   .btn--dark { font-size: 14px; }
+
   .hero__top,
   .about__top,
   .section-head,
@@ -622,7 +652,7 @@ $breakpoint-xs: 400px;
 
 @include respond(sm) {
   .page { padding: 0 16px 240px 16px; }
-  .hero { padding-top: 24px; }
+  .hero { padding-top: 15px; }
   .hero__top { margin: 28px 0 24px; }
   .hero__text,
   .about__text { font-size: 14px; }
@@ -635,10 +665,12 @@ $breakpoint-xs: 400px;
 
   .hero__image img { object-position: left 100%; }
 
-  .hero__badge { left: 14px; bottom: 14px; padding: 12px 16px 10px; }
-  .hero__badge-title { font-size: 20px; }
-  .hero__badge-label { font-size: 12px; }
-  .hero__avatar { width: 28px; height: 28px; }
+  .hero__badge { left: 14px; bottom: 14px; padding: 12px 16px 10px 16px; gap: 4px; }
+  .hero__badge-title { font-size: 18px; }
+  .hero__badge-label { font-size: 11px; }
+
+  .hero__avatar { width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; }
+
   .hero__tags { top: 14px; right: 14px; gap: 6px; }
   .hero__tag { font-size: 11px; }
 

@@ -302,7 +302,7 @@ $breakpoint-xs: 400px;
   .login { padding-block: 40px 80px; }
   .login__grid { grid-template-columns: 1fr; min-height: 0; }
   .login__card { padding: 36px 28px; }
-  .login__visual { order: -1; min-height: 260px; }
+  .login__visual { order: -1; min-height: 320px; }
   .login__text { font-size: 14px; }
   .login__caption-text { font-size: 14px; }
 }
@@ -314,9 +314,11 @@ $breakpoint-xs: 400px;
   .login__grid { gap: 20px; }
   .login__card { padding: 28px 20px; }
   .login__label { font-size: 0.8rem; }
-  .login__input { font-size: 0.8rem; }
+
+  .login__input { font-size: 0.8rem; padding: 13px; }
+
   .login__remember-text,
-  .login__link { font-size: 13px; }
+  .login__link { font-size: 11px; }
   .login__options { flex-wrap: wrap; }
   .login__submit { align-self: stretch; }
 

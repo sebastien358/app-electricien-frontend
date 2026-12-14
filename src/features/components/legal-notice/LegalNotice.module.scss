@@ -9,6 +9,7 @@ $rayon: 20px;
 
 $bp-tablet: 900px;
 $bp-mobile: 600px;
+$bp-xs: 400px;
 
 .mentions {
   max-width: 1040px;
@@ -17,7 +18,11 @@ $bp-mobile: 600px;
   color: $noir;
 
   @media (max-width: $bp-mobile) {
-    padding: 0 16px 240px 16px;
+    padding: 0 16px 300px 16px;
+  }
+
+  @media (max-width: $bp-xs) {
+    padding: 0 16px 420px 16px;
   }
 
   &__hero {

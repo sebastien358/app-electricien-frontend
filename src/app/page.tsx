@@ -27,7 +27,11 @@ export default function Page() {
 
   {/* Store Testimonials */}
 
-  const { testimonialList, previousPage, nextPage, testimonials, current, pages, isLoading } = useTestimonialStore()
+  const { testimonialListHero, testimonialList, previousPage, nextPage, testimonials, testimonialHero, averageRating, current, pages, isLoading } = useTestimonialStore()
+
+  useEffect(() => {
+    testimonialListHero()
+  }, [testimonialListHero]);
 
   useEffect(() => {
     testimonialList()
@@ -56,9 +60,25 @@ export default function Page() {
             />
             <div className={styles['hero__badge']}>
               <strong className={styles['hero__badge-title']}>15+ ans</strong>
+
               <div className={styles['hero__avatars']}>
-                <i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i><i className={styles['hero__avatar']}></i>
+                {testimonialHero.map((t: any) =>
+                    <div key={t.id}>
+                      {t.pictures.length > 0 ? (
+                          <Image
+                              src={t?.pictures?.[0]?.url}
+                              alt="Photo des clients"
+                              className={styles['hero__avatar']}
+                              height={32}
+                              width={32}
+                          />
+                      ) : (
+                          <i className={styles['hero__avatar']}></i>
+                      )}
+                    </div>
+                )}
               </div>
+
               <span className={styles['hero__badge-label']}>professionnel certifié</span>
             </div>
 
@@ -90,7 +110,7 @@ export default function Page() {
               <span className={styles['about__label']}>Un pro certifié sur chaque chantier</span>
             </div>
             <div className={`${styles['about__stat']} ${styles['about__stat--rating']}`}>
-              <strong className={styles['about__value']}>4.9/5</strong>
+              <strong className={styles['about__value']}>{averageRating}/5</strong>
               <span className={styles['about__label']}>Note moyenne des avis</span>
             </div>
             <div className={`${styles['about__image']} ${styles['about__image--right']}`}>

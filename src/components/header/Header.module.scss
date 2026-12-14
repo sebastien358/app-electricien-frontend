@@ -8,6 +8,7 @@ $electric: #00BFFF;
 $logout: #e53935;
 $logout-hover: #ff5252;
 $countNotif: #ef4444;
+$link-active: #FFF3C4;
 $content: 1040px;
 
 $breakpoint-macbook: 1600px;
@@ -170,19 +171,16 @@ $breakpoint-xs: 400px;
     border-radius: 999px;
 
     &:hover {
-      color: $electric;
-      text-shadow: 0 0 8px rgba(0, 191, 255, 0.8);
+      background: $link-active
     }
   }
 
   &__link--active {
-    color: $electric;
     font-weight: 800;
-    text-shadow: 0 0 8px rgba(0, 191, 255, 0.8);
-    box-shadow: 0 0 12px rgba(0, 191, 255, 0.5);
     padding: 6px 10px;
     border-radius: 999px;
     font-size: 0.7rem;
+    background: $link-active;
   }
 }
 
@@ -226,7 +224,7 @@ $breakpoint-xs: 400px;
   &__link {
     color: $ink;
     text-decoration: none;
-    font-size: 0.70rem;
+    font-size: 0.7rem;
     font-weight: 600;
     padding: 9px 10px;
     border-radius: 10px;
@@ -237,8 +235,6 @@ $breakpoint-xs: 400px;
     transition: background 150ms ease, color 150ms ease;
 
     &:hover {
-      color: $ink;
-      background: #f3f4f6;
       text-shadow: none;
     }
   }
@@ -246,7 +242,7 @@ $breakpoint-xs: 400px;
   &__link--logout {
     color: $logout;
     font-weight: 700;
-    font-size: 0.70rem;
+    font-size: 0.7rem;
     background: none;
     border: none;
     border-top: 1px solid #eee;
@@ -284,6 +280,10 @@ $breakpoint-xs: 400px;
   }
 }
 
+// ---------- Menu Tablet ----------
+
+.header-tablet { display: none; }
+
 // ---------- Responsive ----------
 @include respond(lg) {
   .header { padding: 0 15px; }
@@ -301,7 +301,7 @@ $breakpoint-xs: 400px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
     padding: 24px 12px;
     border-radius: 0 0 16px 16px;
     background: #fff;
@@ -309,10 +309,27 @@ $breakpoint-xs: 400px;
   }
   .header__link { font-size: 0.8rem; }
   .btn--dark { font-size: 0.8rem; }
+
+  // Faire disparaitre le menu Desktop
+  .header-admin { display: none; }
+
+  // Faire apparaitre le menu Tablet
+  .header-tablet { display: flex; flex-direction: column; font-size: 0.8rem; font-weight: 700; gap: 8px; }
+  .header-tablet__link { cursor: pointer; color: $ink; text-decoration: none; font-size: 0.8rem; font-weight: 800; padding: 6px 10px; border-radius: 999px;
+    &:hover { background: $link-active }
+  }
+
+  .header-tablet__link--logout { text-decoration: none; font-size: 0.8rem; font-weight: 800; padding: 6px 10px; cursor: pointer; color: $logout;
+    &:hover { color: $logout-hover; background: #fef2f2; text-shadow: none; }
+  }
 }
 
 @include respond(sm) {
-  .header__burger { display: flex; width: 36px; height: 36px; min-width: 36px; min-height: 36px; gap: 4px; }
+  .header__burger { display: flex; width: 36px; height: 36px; min-width: 36px; min-height: 36px; gap: 5px; }
+  .header__toggle:checked ~ .header__nav { padding: 15px 10px; gap: 10px; }
+  .header__link, .header-tablet__link { font-size: 0.7rem; }
+  .header-tablet__link--logout { font-size: 0.7rem; }
+    .btn--dark { font-size: 0.7rem; }
 }
 
 

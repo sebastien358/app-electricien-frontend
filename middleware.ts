@@ -13,12 +13,16 @@ function getPublicKeyPem(): string {
 
 export async function middleware(request: NextRequest) {
     const token = request.cookies.get('token')?.value
-    if (!token) return NextResponse.redirect(new URL('/login', request.url))
+    if (!token) {
+        return NextResponse.redirect(new URL('/login', request.url))
+    }
     try {
         const publicKey = await importSPKI(getPublicKeyPem(), 'RS256')
         const { payload } = await jwtVerify(token, publicKey)
         const roles = payload.roles as string[]
-        if (!roles.includes('ROLE_ADMIN')) return NextResponse.redirect(new URL('/', request.url))
+        if (!roles.includes('ROLE_ADMIN')) {
+            return NextResponse.redirect(new URL('/', request.url))
+        }
     } catch (err) {
         console.error('JWT verify failed:', err)
         return NextResponse.redirect(new URL('/login', request.url))
@@ -26,4 +30,6 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
 }
 
-export const config = { matcher: ['/admin/:path*'] }
+export const config = {
+    matcher: ['/admin/:path*'],
+}

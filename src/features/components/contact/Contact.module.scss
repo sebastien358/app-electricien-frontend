@@ -367,10 +367,10 @@ $breakpoint-xs: 400px;
   .form { padding: 24px 20px; }
   .form__body { gap: 15px; }
   .form__row { grid-template-columns: 1fr; gap: 15px; }
-  .form__label { font-size: 12px; }
+  .form__label { font-size: 11px; }
   .form__input,
   .form__select,
-  .form__textarea { font-size: 0.8rem; }
+  .form__textarea { font-size: 0.8rem; padding: 13px 10px; }
   .form__textarea { height: 120px; }
   .form__consent-text { font-size: 13px; }
   .form__message--error { font-size: 0.8rem; }

@@ -1,6 +1,6 @@
 import {create} from "zustand";
 import {persist} from "zustand/middleware";
-import {axiosTestimonialAdd, axiosTestimonialList} from "@/shared/services/testimonial.service";
+import {axiosTestimonialAdd, axiosTestimonialHero, axiosTestimonialList} from "@/shared/services/testimonial.service";
 
 export interface TestimonialFormData {
     rating: number
@@ -8,6 +8,11 @@ export interface TestimonialFormData {
     workType: string
     picture?: File | null
     testimonial: string
+}
+
+export interface TestimonialHeroData {
+    id: number
+    pictures?: File | null
 }
 
 export interface TestimonialData {
@@ -21,14 +26,18 @@ export interface TestimonialData {
 
 export interface TestimonialState {
     testimonials: TestimonialData[]
+    testimonialHero: TestimonialHeroData[]
+
     isLoading: boolean
     successMessage: string | null
     errorMessage: string | null
     countTestimonials: number
+    averageRating: number
     pages: number
     current: number
     limit: number
 
+    testimonialListHero: () => Promise<void>
     testimonialList: () => Promise<void>
     nextPage: () => Promise<void>
     previousPage: () => Promise<void>
@@ -40,13 +49,27 @@ export interface TestimonialState {
 export const useTestimonialStore = create<TestimonialState>()(
     persist((set, get) => ({
         testimonials: [],
+        testimonialHero: [],
         isLoading: false,
         successMessage: null,
         errorMessage: null,
         countTestimonials: 0,
+        averageRating: 0,
         pages: 0,
         current: 1,
         limit: 3,
+
+        testimonialListHero: async () => {
+            try {
+                set({ isLoading: true })
+                const data = await axiosTestimonialHero()
+                set({ testimonialHero: data.testimonials, isLoading: false })
+            } catch (err: any) {
+                console.error(err)
+                set({ isLoading: false })
+                throw err
+            }
+        },
 
         testimonialList: async () => {
             try {
@@ -55,6 +78,7 @@ export const useTestimonialStore = create<TestimonialState>()(
                 set({
                     testimonials: data.testimonials,
                     countTestimonials: data.countTestimonials,
+                    averageRating: data.averageRating,
                     pages: data.pages,
                     isLoading: false
                 })

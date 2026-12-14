@@ -14,7 +14,6 @@ export interface ResetFormData {
 
 export interface ForgotFormData {
     email: string
-    password: string
 }
 
 export interface LoginFormData {
@@ -62,6 +61,7 @@ export const useAuthStore = create<AuthState>()(
         login: async (data: LoginFormData) => {
             try {
                 const { token } = await axiosAuthLogin(data)
+                document.cookie = `token=${token}; path=/; max-age=86400; SameSite=Lax; Secure`
                 set({
                     token: token,
                     successMessage: 'Connexion réussie',

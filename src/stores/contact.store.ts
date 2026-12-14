@@ -3,7 +3,7 @@ import {axiosContactAdd} from "@/shared/services/contact.service";
 
 export interface ContactFormData {
     name: string
-    phone: string
+    phone?: string
     email: string
     projectType: string
     message: string

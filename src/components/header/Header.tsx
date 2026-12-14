@@ -45,33 +45,61 @@ export default function Header() {
                     <Link className={`${styles['header__link']} ${pathname === '/' ? styles['header__link--active'] : ''}`} href="/">Accueil</Link>
                     <Link className={`${styles['header__link']} ${pathname === '/services' ? styles['header__link--active'] : ''}`}  href="/services">Services</Link>
                     <Link className={`${styles['header__link']} ${pathname === '/contact' ? styles['header__link--active'] : ''}`} href="/contact">Contact</Link>
+
                     {token ? (
-                        <div className={styles['header-admin']}>
-                            <LogIn className={styles['logo-login']} strokeWidth={3} size={17} />
-                            <div className={styles['header-admin__menu']}>
-                                <Link className={`${styles['header-admin__link']}`} href="/admin/contacts">
+                        <>
+                            <div className={styles['header-admin']}>
+                                <LogIn className={styles['logo-login']} strokeWidth={3} size={17} />
+                                <div className={styles['header-admin__menu']}>
+                                    <Link className={`${styles['header-admin__link']}`} href="/admin/contacts">
+                                        <span>Messages</span>
+                                        {countNotSeenMsg > 0 && (
+                                            <span className={styles['header-admin__badge']}>
+                                          {countNotSeenMsg}
+                                        </span>
+                                        )}
+                                    </Link>
+
+                                    <Link className={`${styles['header-admin__link']}`} href="/admin/testimonials">
+                                        <span>Témoignages</span>
+                                        {countNotSeen > 0 && (
+                                            <span className={styles['header-admin__badge']}>
+                                          {countNotSeen}
+                                        </span>
+                                        )}
+                                    </Link>
+                                    <Link className={`${styles['header-admin__link']}`} href="/admin/account">Mon compte</Link>
+                                    <Link className={`${styles['header-admin__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
+                                </div>
+                            </div>
+
+                            <div className={styles['header-tablet']}>
+                                <Link className={`${styles['header-tablet__link']}`} href="/admin/contacts">
                                     <span>Messages</span>
                                     {countNotSeenMsg > 0 && (
-                                        <span className={styles['header-admin__badge']}>
+                                        <span className={styles['header-tablet__badge']}>
                                           {countNotSeenMsg}
                                         </span>
                                     )}
                                 </Link>
-                                <Link className={`${styles['header-admin__link']}`} href="/admin/testimonials">
+
+                                <Link className={`${styles['header-tablet__link']}`} href="/admin/testimonials">
                                     <span>Témoignages</span>
                                     {countNotSeen > 0 && (
-                                        <span className={styles['header-admin__badge']}>
+                                        <span className={styles['header-tablet__badge']}>
                                           {countNotSeen}
                                         </span>
                                     )}
                                 </Link>
-                                <Link className={`${styles['header-admin__link']}`} href="#">Mon compte</Link>
-                                <Link className={`${styles['header-admin__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
+                                <Link className={`${styles['header-tablet__link']}`} href="/admin/account">Mon compte</Link>
+                                <Link className={`${styles['header-tablet__link--logout']}`} href="#" onClick={handleLogout}>Déconnexion</Link>
                             </div>
-                        </div>
+                        </>
+
                     ) : (
                         <Link className={`${styles['header__link']} ${pathname === '/login' ? styles['header__link--active'] : ''}`} href="/login">Connexion</Link>
                     )}
+
                     <Link className={`${styles['btn']} ${styles['btn--dark']}`} href="/contact">Demander un devis</Link>
                 </div>
             </header>
