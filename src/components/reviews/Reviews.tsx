@@ -1,14 +1,13 @@
 "use client"
 
-import styles from "./Reviews.module.scss";
-
+import {Trash2, Power, Eye, EyeOff} from "lucide-react"
 import TestimonialModal from "@/components/modal-testimonials/TestimonialModal";
 import {TestimonialData} from "@/stores/testimonial.store";
+import styles from "./Reviews.module.scss";
 import {usePathname} from "next/navigation";
-import {useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import Image from "next/image";
-
-import {Trash2, Power, Eye, EyeOff} from "lucide-react"
+import { gsap } from "gsap";
 
 type ReviewProps = {
     previousPage: () => Promise<void>
@@ -73,6 +72,37 @@ export default function Reviews({ previousPage, nextPage, testimonialIsRead, tog
         }
     }
 
+    {/* ANIMATION GSAP */}
+
+    /* ===== useRef ENTIER - SERVICES ===== */
+    const reviewsListRef = useRef<HTMLDivElement | null>(null);
+    /* ================================ */
+
+    const animReviews = useCallback(() => {
+
+        const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+
+        if (!reviewsListRef.current) return
+
+        gsap.from(reviewsListRef.current?.children, {
+            opacity: 0,
+            y: isMobile ? 8 : 12,
+            duration: 0.6,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: reviewsListRef.current,
+                start: 'top: 80%'
+            }
+        })
+    }, [])
+
+    useEffect(() => {
+        const tsx = gsap.context(() => {
+            animReviews()
+        })
+        return () => tsx.revert()
+    }, [animReviews]);
+
     return (
         <section className={styles['reviews']}>
             <div className={styles['reviews__head']}>
@@ -95,7 +125,7 @@ export default function Reviews({ previousPage, nextPage, testimonialIsRead, tog
                     <span className={styles['loader']}></span>
                 </div>
             ) : !isLoading && testimonials.length > 0 ? (
-                <div className={styles['reviews__list']}>
+                <div className={styles['reviews__list']} ref={reviewsListRef}>
                     {testimonials.map((t: any) =>
                         <article key={t.id} className={styles['reviews__card']}>
 

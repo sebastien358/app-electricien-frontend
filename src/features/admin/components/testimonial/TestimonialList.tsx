@@ -17,7 +17,6 @@ export default function TestimonialList() {
     return (
         <main className={styles['page']}>
             <Reviews
-                //testimonialList={testimonialList}
                 previousPage={previousPage}
                 nextPage={nextPage}
                 testimonialIsRead={testimonialIsRead}

@@ -172,7 +172,7 @@ $breakpoint-xs: 400px;
 
   &__card {
     position: relative;
-    padding: 22px 22px 60px;
+    padding: 26px 22px 60px 22px;
     border-radius: 14px;
     background: $grey;
   }
@@ -230,7 +230,7 @@ $breakpoint-xs: 400px;
   }
 
   &__message {
-    margin: 27px 0 0;
+    margin: 27px 0 0 0;
     background: white;
     padding: 13px;
     border-radius: 8px;
@@ -294,7 +294,6 @@ $breakpoint-xs: 400px;
 @include respond(md) {
   .page { padding: 3rem 15px 26rem 15px; }
 
-
   .reviews__list { grid-template-columns: 1fr; gap: 44px; margin-top: 36px; }
   .reviews__text { font-size: 14px; }
   .reviews__name { font-size: 12px; }
@@ -304,7 +303,13 @@ $breakpoint-xs: 400px;
 @include respond(sm) {
   .page { padding: 3rem 15px 20rem 15px; }
 
+  .reviews__message { margin: 24px 0 0 0; background: white; padding: 13px; border-radius: 6px; height: 110px; overflow: auto; }
+  .reviews__project { font-size: 0.7rem; padding: 0 10px; margin-bottom: 0; }
+  .reviews__author { gap: 15px; padding: 6px 14px; left: 36px; bottom: -15px; }
+  .reviews__name { font-size: 0.63rem; }
+  .reviews__role { font-size: 0.6rem; }
   .reviews-loader { margin: 80px 0; }
+  .reviews__card { padding: 20px 16px 55px 16px; }
 }
 
 @include respond(xs) {

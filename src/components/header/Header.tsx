@@ -2,12 +2,17 @@
 
 import styles from "./Header.module.scss";
 
-import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 import {useAuthStore} from "@/stores/auth.store";
-import {LogIn} from "lucide-react";
 import {useTestimonialAdminStore} from "@/stores/admin/testimonialAdmin.store";
 import {useContactAdminStore} from "@/stores/admin/contactAdmin.store";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {LogIn} from "lucide-react";
+import {useCallback, useEffect, useRef} from "react";
+import Link from "next/link";
+import { gsap } from "gsap";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Header() {
 
@@ -33,9 +38,28 @@ export default function Header() {
 
     const { countNotSeenMsg } = useContactAdminStore()
 
+    const headerRef = useRef<HTMLDivElement | null>(null);
+
+    const animationHeader = useCallback(() => {
+        const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
+        gsap.from(headerRef.current, {
+            opacity: 0,
+            y: isMobile ? 0 : -15,
+            duration: isMobile ? 0 : 0.4,
+            ease: "power2.out"
+        })
+    }, [])
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+          animationHeader()
+        });
+        return () => ctx.revert();
+    }, [animationHeader]);
+
     return (
         <main className={styles['page']}>
-            <header className={styles['header']}>
+            <header className={styles['header']} ref={headerRef}>
                 <span className={styles['logo']}>Fab<svg className={styles['logo__bolt']} viewBox="0 0 24 24"><circle className={styles['logo__ring']} cx="12" cy="12" r="9"/><path className={styles['logo__flash']} d="M13 4L7 13h4l-1 7 7-10h-4z"/></svg>Elec</span>
                 <input className={styles['header__toggle']} type="checkbox" id="menu" />
                 <label className={styles['header__burger']} htmlFor="menu" aria-label="Menu">

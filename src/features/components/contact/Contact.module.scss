@@ -199,7 +199,6 @@ $breakpoint-xs: 400px;
     align-items: center;
     align-self: flex-start;
     gap: 14px;
-    margin-top: 4px;
     padding: 6px 6px 6px 20px;
     border: 0;
     border-radius: 999px;
@@ -289,7 +288,7 @@ $breakpoint-xs: 400px;
     stroke-linejoin: round;
   }
   &__title {
-    margin: 0 0 4px;
+    margin: 0 0 4px 0;
     font-size: 14px;
     font-weight: 600;
   }
@@ -362,21 +361,34 @@ $breakpoint-xs: 400px;
 
 @include respond(sm) {
   .page { padding: 0 20px 180px 20px; }
-  .intro__title { text-align: center; margin: 0 auto; font-size: 1.8rem; }
+
+  .intro__title { text-align: center; margin: 0 auto; font-size: 1.7rem; }
   .intro__text { text-align: center; }
-  .form { padding: 24px 20px; }
+  .form { padding: 24px 16px; }
   .form__body { gap: 15px; }
+  .form__title { font-size: 1.1rem; text-align: center; }
   .form__row { grid-template-columns: 1fr; gap: 15px; }
-  .form__label { font-size: 11px; }
+  .form__label { font-size: 0.65rem; }
   .form__input,
   .form__select,
   .form__textarea { font-size: 0.8rem; padding: 13px 10px; }
   .form__textarea { height: 120px; }
-  .form__consent-text { font-size: 13px; }
+  .form__consent-text { font-size: 0.72rem; }
+  .form__consent { gap: 6px; }
+  .form__check { width: 14px; height: 14px; }
   .form__message--error { font-size: 0.8rem; }
   .form__submit { align-self: stretch; justify-content: space-between; }
+
+  .info { padding: 18px; }
+  .info__icon { width: 36px; height: 36px; }
+  .info__svg { width: 14px; height: 14px; }
+  .info__title { margin: 0 0 3px 0; font-size: 12px; }
+  .info__text { font-size: 11px; }
+
+  .urgent { padding: 28px 16px; margin-top: 10px; display: flex; align-items: center; flex-direction: column; }
+  .urgent__title { margin: 0 0 8px 0; font-size: 18px; text-align: center; }
+  .urgent__text { margin: 0 0 18px 0; opacity: 0.85; font-size: 0.82rem; max-width: 250px; text-align: center; }
+  .urgent__phone { font-size: 12px; }
 }
 
-@include respond(xs) {
-  .page { padding: 0 16px 340px 16px; }
-}
+@include respond(xs) { .page { padding: 0 16px 340px 16px; } }

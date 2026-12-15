@@ -378,9 +378,16 @@ $breakpoint-xs: 400px;
   .intro { padding-block: 50px 40px; }
   .services { gap: 56px; }
   .services__image { height: 240px; }
+
   .process .title { margin: 0 auto; text-align: center }
-  .process__list { grid-template-columns: 1fr; }
-  .urgent__title { font-size: 24px; }
+  .process__list { grid-template-columns: 1fr; gap: 18px; }
+  .process__step { padding: 24px 20px 24px 20px; }
+  .process__number { width: 36px; height: 36px; margin-bottom: 15px; font-size: 12px; }
+
+  .urgent__box { flex-direction: column; align-items: center; padding: 35px 16px; }
+  .urgent__title { font-size: 22px; text-align: center; }
+  .urgent__phone { padding: 6px 6px 6px 20px; font-size: 0.8rem; }
+
   .faq { grid-template-columns: 1fr; padding: 80px 0 0 0; }
   .faq .title { text-align: center; }
   .faq__question { font-size: 14px; }
@@ -390,5 +397,5 @@ $breakpoint-xs: 400px;
 @include respond(xs) {
   .page { padding: 0 20px 430px 20px; }
   .faq__question { font-size: 0.85rem; }
-  .faq__answer { font-size: 0.85rem;  }
+  .faq__answer { font-size: 0.85rem; }
 }

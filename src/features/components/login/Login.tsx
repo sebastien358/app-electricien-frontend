@@ -68,6 +68,7 @@ export default function Login() {
                         <form className={styles['login__form']} onSubmit={handleSubmit(onSubmit)}>
                             {errorMessage && (<p className={styles['login__error']} role="alert">{errorMessage}</p>)}
                             {successMessage && (<p className={styles['login__success']} role="alert">{successMessage}</p>)}
+
                             <div className={styles['login__field']}>
                                 <label className={styles['login__label']} htmlFor="email">E-mail</label>
                                 <input {...register('email')} className={styles['login__input']} id="email" name="email" type="email" placeholder="vous@exemple.fr" required />
@@ -128,9 +129,29 @@ export default function Login() {
                             </span>
                             <span className={styles['login__badge-label']}>Accès réservé</span>
                         </div>
+
+                        <div className={styles['login__info']}>
+                            <h3>Votre tableau de bord</h3>
+                            <p>Demandes de devis, et suivi de votre activité, au même endroit.</p>
+
+                            <ul>
+                                <li>
+                                    <strong>Demandes de devis</strong>
+                                    <span>Retrouvez toutes les demandes reçues sur le site.</span>
+                                </li>
+                                <li>
+                                    <strong>Messages reçus</strong>
+                                    <span>Échangez avec vos clients sans chercher vos mails.</span>
+                                </li>
+                                <li>
+                                    <strong>Suivi d'activité</strong>
+                                    <span>En attente, accepté, terminé, en un coup d'œil.</span>
+                                </li>
+                            </ul>
+                        </div>
+
                         <div className={styles['login__caption']}>
-                            <h2 className={styles['login__caption-title']}>Votre tableau de bord</h2>
-                            <p className={styles['login__caption-text']}>Demandes de devis, messages reçus et suivi de votre activité, au même endroit.</p>
+                            <p className={styles['login__caption-text']}>© 2026 FabElec - Accès réservé à l'équipe</p>
                         </div>
                     </aside>
                 </div>
