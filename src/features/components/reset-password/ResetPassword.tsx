@@ -2,13 +2,14 @@
 
 import styles from "./ResetPassword.module.scss";
 
-import {zodResolver} from "@hookform/resolvers/zod";
-import {useState} from "react";
-import {useForm} from "react-hook-form";
-import {z} from "zod";
+import { useAnimationResetPassword } from "@/shared/animations/useAnimationResetPassword";
 import {ForgotFormData, ResetFormData, useAuthStore} from "@/stores/auth.store";
-import Link from "next/link";
 import {useRouter, useSearchParams} from "next/navigation";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {useForm} from "react-hook-form";
+import {useState} from "react";
+import Link from "next/link";
+import {z} from "zod";
 
 const DELAY_TIME = 2000
 
@@ -102,30 +103,26 @@ export default function ResetPassword() {
         }, DELAY_TIME)
     }
 
+    {/* Animation GSAP */}
+
+    const { formRef } = useAnimationResetPassword()
+
     return (
-        <main className={styles["admin-reset"]}>
+        <main className={styles["admin-reset"]} ref={formRef}>
             <div className={styles["admin-reset__wrap"]}>
 
                 <div className={styles["admin-reset__brand"]}>
                   <span className={styles["admin-reset__logo"]}>
                     Fab<span className={styles["admin-reset__bolt"]}>⚡</span>Elec
                   </span>
-                    <span className={styles["admin-reset__admin"]}>— Admin</span>
                 </div>
 
                 <span className={styles["admin-reset__badge"]}>🔒 ESPACE SÉCURISÉ</span>
-
-                <div className={styles["admin-reset__tabs"]}>
-                    <button
-                        type="button"
-                        className={styles["admin-reset__tab"] + (!token ? " " + styles["admin-reset__tab--active"] : "")}
-                    >
+                <div className={styles["admin-reset__tabs"]} >
+                    <button type="button" className={styles["admin-reset__tab"] + (!token ? " " + styles["admin-reset__tab--active"] : "")}>
                         <span className={styles["admin-reset__tab-num"]}>1</span> Demander le lien
                     </button>
-                    <button
-                        type="button"
-                        className={styles["admin-reset__tab"] + (token ? " " + styles["admin-reset__tab--active"] : "")}
-                    >
+                    <button type="button" className={styles["admin-reset__tab"] + (token ? " " + styles["admin-reset__tab--active"] : "")}>
                         <span className={styles["admin-reset__tab-num"]}>2</span> Nouveau mot de passe
                     </button>
                 </div>

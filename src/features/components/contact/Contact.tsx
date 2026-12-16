@@ -2,6 +2,7 @@
 
 import styles from './Contact.module.scss';
 
+import { useAnimationContact } from "@/shared/animations/useAnimationContact";
 import {ContactFormData, useContactStore} from "@/stores/contact.store";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useForm} from "react-hook-form";
@@ -67,16 +68,29 @@ export default function Contact() {
         }, DELAY_TIMEOUT)
     }
 
+    {/* Animations GSAP */}
+
+    const {
+        sectionRef,
+        titleRef,
+        formRef,
+        info1,
+        info2,
+        info3,
+        info4,
+        urgentRef
+    } = useAnimationContact()
+
     return (
-        <main className={styles['page']}>
-            <section className={styles['intro']}>
+        <main className={styles['page']} ref={sectionRef}>
+            <section className={styles['intro']} ref={titleRef}>
                 <h1 className={styles['intro__title']}>Parlons de votre projet.<br />Réponse sous 24 h.</h1>
                 <p className={styles['intro__text']}>Tableau, rénovation, éclairage ou dépannage : décrivez votre besoin et recevez un devis gratuit, par écrit, sans engagement.</p>
             </section>
 
             <section className={styles['contact']}>
                 <div className={styles['contact__grid']}>
-                    <div className={styles['form']}>
+                    <div className={styles['form']} ref={formRef}>
                         {sent ? (
                             <div className={styles['form__success']}>
                                 <span className={styles['form__success-icon']}>
@@ -146,7 +160,7 @@ export default function Contact() {
                     </div>
 
                     <aside className={styles['contact__aside']}>
-                        <div className={styles['info']}>
+                        <div className={styles['info']} ref={info1}>
                           <span className={styles['info__icon']}>
                             <svg className={styles['info__svg']} viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
                           </span>
@@ -155,7 +169,7 @@ export default function Contact() {
                                 <a className={styles['info__text']} href="tel:0142114358">07 80 46 81 48</a>
                             </div>
                         </div>
-                        <div className={styles['info']}>
+                        <div className={styles['info']} ref={info2}>
                           <span className={styles['info__icon']}>
                             <svg className={styles['info__svg']} viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
                           </span>
@@ -164,7 +178,7 @@ export default function Contact() {
                                 <a className={styles['info__text']} href="mailto:contact@fabelec.fr">contact@fabelec.fr</a>
                             </div>
                         </div>
-                        <div className={styles['info']}>
+                        <div className={styles['info']} ref={info3}>
                           <span className={styles['info__icon']}>
                             <svg className={styles['info__svg']} viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                           </span>
@@ -173,7 +187,7 @@ export default function Contact() {
                                 <p className={styles['info__text']}>Bernay et en Normandie</p>
                             </div>
                         </div>
-                        <div className={styles['info']}>
+                        <div className={styles['info']} ref={info4}>
                           <span className={styles['info__icon']}>
                             <svg className={styles['info__svg']} viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
                           </span>
@@ -183,7 +197,7 @@ export default function Contact() {
                             </div>
                         </div>
 
-                        <div className={styles['urgent']}>
+                        <div className={styles['urgent']} ref={urgentRef}>
                             <h3 className={styles['urgent__title']}>Urgence électrique ?</h3>
                             <p className={styles['urgent__text']}>Appelez-nous, un électricien intervient 24h/24, 7j/7.</p>
                             <a className={styles['urgent__phone']} href="tel:0780468148">

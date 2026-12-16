@@ -334,7 +334,7 @@ $breakpoint-xs: 400px;
 }
 
 @include respond(sm) {
-  .page { padding-bottom: 200px; }
+  .page { padding: 0 16px 200px 16px; }
   .login { padding-block: 40px 40px; }
   .login__title { font-size: 20px; text-align: center; }
   .login__text { text-align: center; font-size: 0.8rem; }
@@ -349,7 +349,7 @@ $breakpoint-xs: 400px;
   .login__options { flex-wrap: wrap; }
   .login__submit { align-self: stretch; }
 
-  .login__visual, .login__card { padding: 16px; }
+  .login__visual, .login__card { padding: 16px; border-radius: 16px; }
   .login__check { width: 16px; height: 16px; }
 
   .login__badge { gap: 6px; }

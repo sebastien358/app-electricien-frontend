@@ -135,6 +135,7 @@ $breakpoint-xs: 400px;
   &__label {
     font-size: 0.9rem;
     font-weight: 600;
+    margin-left: 2px;
   }
   &__input,
   &__select,
@@ -360,18 +361,22 @@ $breakpoint-xs: 400px;
 }
 
 @include respond(sm) {
-  .page { padding: 0 20px 180px 20px; }
+  .page { padding: 0 16px 190px 16px; }
 
   .intro__title { text-align: center; margin: 0 auto; font-size: 1.7rem; }
   .intro__text { text-align: center; }
-  .form { padding: 24px 16px; }
+
+  .form { padding: 24px 16px; border-radius: 16px; }
   .form__body { gap: 15px; }
   .form__title { font-size: 1.1rem; text-align: center; }
   .form__row { grid-template-columns: 1fr; gap: 15px; }
-  .form__label { font-size: 0.65rem; }
+
+  .form__field { gap: 5px; }
+
+  .form__label { font-size: 0.6rem; }
   .form__input,
   .form__select,
-  .form__textarea { font-size: 0.8rem; padding: 13px 10px; }
+  .form__textarea { font-size: 0.8rem; padding: 13px 8px; }
   .form__textarea { height: 120px; }
   .form__consent-text { font-size: 0.72rem; }
   .form__consent { gap: 6px; }
@@ -385,10 +390,7 @@ $breakpoint-xs: 400px;
   .info__title { margin: 0 0 3px 0; font-size: 12px; }
   .info__text { font-size: 11px; }
 
-  .urgent { padding: 28px 16px; margin-top: 10px; display: flex; align-items: center; flex-direction: column; }
-  .urgent__title { margin: 0 0 8px 0; font-size: 18px; text-align: center; }
-  .urgent__text { margin: 0 0 18px 0; opacity: 0.85; font-size: 0.82rem; max-width: 250px; text-align: center; }
-  .urgent__phone { font-size: 12px; }
+  .urgent {  display: none; }
 }
 
-@include respond(xs) { .page { padding: 0 16px 340px 16px; } }
+@include respond(xs) { .page { padding: 0 16px 330px 16px; } }

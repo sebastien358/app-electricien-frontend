@@ -2,12 +2,13 @@
 
 import styles from './Services.module.scss';
 
+import { useAnimationService } from "@/shared/animations/useAnimationService";
 import tableau from '@/assets/images/tableau-service.jpg'
 import RenovElec from '@/assets/images/renov-elec-service.jpg'
 import Eclairage from '@/assets/images/eclairage-service.jpg'
 import Depanage from '@/assets/images/depanage-service.jpg'
-import Link from 'next/link';
 import Image from "next/image";
+import Link from 'next/link';
 
 const services = [
     {
@@ -55,8 +56,13 @@ const faq = [
 ];
 
 export default function Services() {
+
+    {/* Animation GSAP */}
+
+    const { pageRef, imgRefs, urgentRef, processTitle } = useAnimationService()
+
     return (
-        <div className={styles['page']}>
+        <div className={styles['page']} ref={pageRef}>
             <section className={styles['intro']}>
                 <h1 className={styles['intro__title']}>Nos services.</h1>
                 <p className={styles['intro__text']}>Du tableau électrique au dépannage d’urgence, chaque chantier est réalisé par un électricien certifié, avec un devis écrit et un prix honnête.</p>
@@ -68,7 +74,7 @@ export default function Services() {
                         key={s.id}
                         className={i % 2 ? `${styles['services__item']} ${styles['services__item--reverse']}` : styles['services__item']}
                     >
-                        <div className={`${styles['services__image']} ${styles[`services__image--${s.id}`]}`}>
+                        <div className={`${styles['services__image']} ${styles[`services__image--${s.id}`]}`} ref={(el) => { imgRefs.current[i] = el;} }>
                             <Image src={s.img ?? ""} alt={'Image tableau éléctrique'} height={700} width={485} />
                         </div>
                         <div className={styles['services__content']}>
@@ -92,7 +98,7 @@ export default function Services() {
             </section>
 
             <section className={styles['process']}>
-                <h2 className={styles['title']}>Comment ça se passe.</h2>
+                <h2 className={styles['title']} ref={processTitle}>Comment ça se passe.</h2>
                 <div className={styles['process__list']}>
                     {steps.map((s, i) => (
                         <div key={s.title} className={styles['process__step']}>
@@ -104,7 +110,7 @@ export default function Services() {
                 </div>
             </section>
 
-            <section className={styles['urgent']}>
+            <section className={styles['urgent']} ref={urgentRef}>
                 <div className={styles['urgent__box']}>
                     <div className={styles['urgent__content']}>
                         <h2 className={styles['urgent__title']}>Urgence électrique ?</h2>

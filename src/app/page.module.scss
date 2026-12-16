@@ -696,4 +696,5 @@ $breakpoint-xs: 400px;
 
 @include respond(xs) {
   .page { padding: 0 16px 410px 16px; }
+  .hero { padding-top: 0; }
 }

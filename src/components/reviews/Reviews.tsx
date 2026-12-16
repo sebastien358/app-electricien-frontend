@@ -74,34 +74,37 @@ export default function Reviews({ previousPage, nextPage, testimonialIsRead, tog
 
     {/* ANIMATION GSAP */}
 
-    /* ===== useRef ENTIER - SERVICES ===== */
+    {/* ===== useRef ENTIER - REVIEWS ===== */}
     const reviewsListRef = useRef<HTMLDivElement | null>(null);
     /* ================================ */
 
     const animReviews = useCallback(() => {
 
+        const list = reviewsListRef.current
+        if (!list) return
+
         const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
-        if (!reviewsListRef.current) return
-
-        gsap.from(reviewsListRef.current?.children, {
+        gsap.from(list.children, {
             opacity: 0,
             y: isMobile ? 8 : 12,
             duration: 0.6,
             stagger: 0.2,
+            ease: "power2.out",
             scrollTrigger: {
-                trigger: reviewsListRef.current,
-                start: 'top: 80%'
+                trigger: list,
+                start: "top 80%",
+                once: true
             }
-        })
-    }, [])
+        });
+    }, []);
 
     useEffect(() => {
-        const tsx = gsap.context(() => {
-            animReviews()
-        })
-        return () => tsx.revert()
-    }, [animReviews]);
+        const ctx = gsap.context(() => {
+            animReviews();
+        });
+        return () => ctx.revert();
+    }, [testimonials, animReviews]);
 
     return (
         <section className={styles['reviews']}>

@@ -4,11 +4,13 @@ import styles from './Login.module.scss';
 
 import {LoginFormData, useAuthStore} from "@/stores/auth.store";
 import { useRouter } from "next/navigation";
-import { useState } from 'react';
+import {useState} from 'react';
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useForm} from "react-hook-form";
 import Link from 'next/link';
 import {z} from "zod"
+
+import { useAnimationLogin } from "@/shared/animations/useAnimationLogin";
 
 const DELAY_TIMEOUT = 2000
 
@@ -22,13 +24,16 @@ const schema = z.object({
 });
 
 export default function Login() {
+
     const [showPassword, setShowPassword] = useState(false);
 
     const { register, handleSubmit, reset, formState: { isSubmitted } } = useForm({
         resolver: zodResolver(schema)
     })
 
-    const { userExisting, login, resetSuccess, resetError, successMessage, errorMessage } = useAuthStore()
+    const { userExisting, login, resetSuccess, successMessage, errorMessage } = useAuthStore()
+
+    {/* Gestion Form */}
 
     const onSubmit = async (data: LoginFormData) => {
         try {
@@ -52,16 +57,19 @@ export default function Login() {
 
     const handleError = () => {
         setTimeout(() => {
-            //resetError()
             reset(undefined, { keepValues: true })
         }, DELAY_TIMEOUT)
     }
+
+    {/* Animation GSAP */}
+
+    const { formRef, visualRef } = useAnimationLogin()
 
     return (
         <main className={styles['page']}>
             <section className={styles['login']}>
                 <div className={styles['login__grid']}>
-                    <div className={styles['login__card']}>
+                    <div className={styles['login__card']} ref={formRef}>
                         <h1 className={styles['login__title']}>Espace artisan.</h1>
                         <p className={styles['login__text']}>Accès réservé. Connectez-vous pour gérer les demandes de devis reçues sur le site.</p>
 
@@ -119,7 +127,7 @@ export default function Login() {
                         </form>
                     </div>
 
-                    <aside className={styles['login__visual']}>
+                    <aside className={styles['login__visual']} ref={visualRef}>
                         <div className={styles['login__badge']}>
                             <span className={styles['login__badge-icon']}>
                               <svg className={styles['login__badge-svg']} viewBox="0 0 24 24">
