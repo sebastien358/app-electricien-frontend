@@ -3,8 +3,9 @@
 import styles from './Contacts.module.scss'
 
 import {useContactAdminStore} from "@/stores/admin/contactAdmin.store";
-import {Eye, EyeOff, Trash2} from "lucide-react";
+import {Eye, EyeOff, Reply, Trash2} from "lucide-react";
 import {useEffect} from "react";
+import Link from "next/link";
 
 export default function Contacts() {
 
@@ -75,6 +76,16 @@ export default function Contacts() {
                                 <div className={styles['reviews__message']}>
                                     <p className={styles['reviews__message--text']}>{c.message}</p>
                                 </div>
+
+                                <Link
+                                    className={styles['reviews__reply']}
+                                    href={`https://mail.google.com/mail/u/0/?view=cm&fs=1&to=${c.email}&su=${encodeURIComponent(`Re: ${c.projectType}`)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title={`Répondre à ${c.email}`}
+                                >
+                                    <Reply />
+                                </Link>
 
                                 <div className={styles['reviews__author']}>
                                     <div>

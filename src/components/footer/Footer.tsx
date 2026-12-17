@@ -2,51 +2,15 @@
 
 import styles from './Footer.module.scss'
 
+import { useAnimationFooter } from "@/shared/animations/useAnimationFooter";
 import Ampoule from "@/assets/images/ampoule.jpg";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap } from "gsap";
-import {useCallback, useEffect, useRef} from "react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Footer() {
 
-    const ctaBrand = useRef<HTMLDivElement | null>(null);
-    const ctaTitleRef = useRef<HTMLHeadingElement | null>(null);
-    const ctaTextRef = useRef<HTMLParagraphElement | null>(null);
-
-    const animFooter = useCallback(() => {
-
-        const isMobile = typeof window !== "undefined" && window.innerWidth <= 769
-
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: ctaBrand.current,
-                start: "top 90%",
-                once: true
-            },
-            defaults: { ease: "power2.out" }
-        });
-
-        tl.fromTo(ctaTitleRef.current,
-            { x: isMobile ? - 10 : -20, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.6 }
-        )
-        .fromTo(ctaTextRef.current,
-            { x: isMobile ? - 10 : -20, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.6 },
-            "-=0.4"
-        );
-    }, []);
-
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            animFooter();
-        });
-        return () => ctx.revert();
-    }, [animFooter]);
+    {/* Animation Footer */}
+    const { ctaBrand, ctaTitleRef, ctaTextRef } = useAnimationFooter()
 
     return (
         <main className={styles['page']}>
@@ -86,9 +50,9 @@ export default function Footer() {
                 </div>
                 <div className={styles['footer__bottom']}>
                     <div className={styles['footer__socials']}>
-                        <Link className={styles['footer__social']} href="#">f</Link>
-                        <Link className={styles['footer__social']} href="#">X</Link>
-                        <Link className={styles['footer__social']} href="#">◎</Link>
+                        <Link className={styles['footer__social']} href="https://www.facebook.com">f</Link>
+                        <Link className={styles['footer__social']} href="https://x.com">X</Link>
+                        <Link className={styles['footer__social']} href="https://www.instagram.com">◎</Link>
                     </div>
 
                     <div className={styles['footer__reserved']}>

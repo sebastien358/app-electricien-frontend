@@ -6,6 +6,7 @@ $grey: #eef0f3;
 $cream: #f8f5ef;
 $eye: #9ca3af;
 $eye-active: #2563eb;
+$reply: #0d9488;
 
 $content: 1040px;
 
@@ -242,6 +243,21 @@ $breakpoint-xs: 400px;
     font-size: 12px;
     line-height: 1.6;
   }
+
+  &__reply {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  &__reply svg {
+    color: $reply;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
   &__author {
     position: absolute;
     left: 36px;
