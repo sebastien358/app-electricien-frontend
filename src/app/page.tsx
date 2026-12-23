@@ -12,7 +12,7 @@ import ImgRenovElec from '@/assets/images/renov-elec.jpg'
 import ImgFeature from '@/assets/images/img-feature.jpeg'
 import Reviews from "@/components/reviews/Reviews";
 import {useTestimonialStore} from "@/stores/testimonial.store";
-import {useCallback, useEffect, useRef} from "react";
+import {useEffect} from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
@@ -118,7 +118,7 @@ export default function Page() {
         <section className={styles['about']}>
           <div className={styles['about__top']}>
             <h2 className={styles['title']}>Des électriciens d'abord.<br />Pas des vendeurs.</h2>
-            <p className={styles['about__text']}>FabElec a démarré en 2009 avec un seul camion et une règle simple : expliquer le chantier en langage clair, le chiffrer honnêtement, et laisser le tableau mieux étiqueté que quand on l'a trouvé. Seize ans plus tard, cette règle dirige toujours l'entreprise.</p>
+            <p className={styles['about__text']}>FabElec a démarré en 2011 avec un seul camion et une règle simple : expliquer le chantier en langage clair, le chiffrer honnêtement, et laisser le tableau mieux étiqueté que quand on l'a trouvé. Seize ans plus tard, cette règle dirige toujours l'entreprise.</p>
           </div>
           <div className={styles['about__grid']} >
             <div className={`${styles['about__image']} ${styles['about__image--left']}`}>

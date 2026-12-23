@@ -1,3 +1,5 @@
+$yellow: #e6a817;
+
 .layout { padding-top: 80px; display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh;
   &__header { flex-shrink: 0; }
   &__main { display: flex; flex-direction: column; flex-grow: 1; flex-shrink: 0; flex-basis: auto; overflow: visible; }

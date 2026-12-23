@@ -129,6 +129,7 @@ $breakpoint-xs: 400px;
     display: none;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 5px;
     box-sizing: border-box;
     width: 44px;
@@ -141,6 +142,12 @@ $breakpoint-xs: 400px;
     border-radius: 50%;
     background: $ink;
     cursor: pointer;
+    border: none;
+  }
+  &__burger .logo {
+    width: 20px;
+    height: 20px;
+    color: white;
   }
   &__burger-line {
     height: 2px;
@@ -152,9 +159,8 @@ $breakpoint-xs: 400px;
     outline: 2px solid $yellow;
     outline-offset: 2px;
   }
-  &__toggle:checked + &__burger &__burger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  &__toggle:checked + &__burger &__burger-line:nth-child(2) { opacity: 0; }
-  &__toggle:checked + &__burger &__burger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  &__nav--open { padding: 15px 10px; gap: 10px; }
 
   &__nav {
     display: flex;
@@ -170,9 +176,7 @@ $breakpoint-xs: 400px;
     padding: 6px 10px;
     border-radius: 999px;
 
-    &:hover {
-      background: $link-active
-    }
+    &:hover { background: $link-active; }
   }
 
   &__link--active {
@@ -183,7 +187,6 @@ $breakpoint-xs: 400px;
     background: $link-active;
   }
 }
-
 
 // ---------- Menu Admin ----------
 .header-admin {
@@ -196,8 +199,8 @@ $breakpoint-xs: 400px;
   }
 
   &__menu {
-    opacity: 0;
-    visibility: hidden;
+    //opacity: 0;
+    //visibility: hidden;
     position: absolute;
     top: calc(100% + 36px);
     right: 0;
@@ -275,8 +278,8 @@ $breakpoint-xs: 400px;
   }
 
   &:hover &__menu {
-    opacity: 1;
-    visibility: visible;
+   //opacity: 1;
+    //visibility: visible;
   }
 }
 
@@ -293,7 +296,7 @@ $breakpoint-xs: 400px;
   .header { padding: 0 15px; }
   .header__burger { display: flex; width: 38px; height: 38px; min-width: 38px; min-height: 38px; }
   .header__nav { display: none; }
-  .header__toggle:checked ~ .header__nav {
+  .header__nav.header__nav--open {
     position: absolute;
     top: calc(100% + 1px);
     right: 0;
